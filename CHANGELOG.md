@@ -5,6 +5,14 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## 0.6.0 (unreleased)
+
+- **Region names:** each `Region` has a `description()`, a name to show a
+  person: `Western`, `Asia`, `Russia/CCCP`, `South Korea`, `Israel` for `HEB`,
+  `North Africa` and so on, and each country's name for the rest.
+- **Seeds:** unchanged. The regions keep their order, which the mixed-region
+  draw follows.
+
 ## 0.5.0 (2026-11-28)
 
 - **People live where they work:** a person's address is in their employer's
