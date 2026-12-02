@@ -5,7 +5,7 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-12-01)
 
 - **Region names:** each `Region` has a `description()`, a name to show a
   person: `Western`, `Asia`, `Russia/CCCP`, `South Korea`, `Israel` for `HEB`,
