@@ -496,9 +496,35 @@ public final class PersonGenerator {
         return local;
     }
 
-    private static String ascii(String s) {
-        String folded = Normalizer.normalize(s, Normalizer.Form.NFKD).replaceAll("\\p{M}", "");
-        String out = folded.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+    /**
+     * A name as an email's local part: lower case, ASCII letters and digits
+     * only. Accents come off (é to e, ñ to n). Letters that don't decompose
+     * into an ASCII letter and an accent are written the way they usually are
+     * in ASCII (ł to l, ø to o, æ to ae, ß to ss), so no letter of a name is
+     * lost; before 0.7.0 they were dropped, and Władysław became wadysaw.
+     * Anything else, such as a hyphen or an apostrophe, is left out.
+     */
+    static String ascii(String s) {
+        String lower = s.toLowerCase(Locale.ROOT);
+        StringBuilder spelled = new StringBuilder(lower.length() + 4);
+        lower.codePoints().forEach(c -> spelled.append(switch (c) {
+            case 'ł' -> "l";
+            case 'ø' -> "o";
+            case 'æ' -> "ae";
+            case 'œ' -> "oe";
+            case 'ß', 'ẞ' -> "ss";
+            case 'ð', 'đ' -> "d";
+            case 'þ' -> "th";
+            case 'ı' -> "i";
+            case 'ə' -> "a";
+            case 'ħ' -> "h";
+            case 'ŋ' -> "ng";
+            case 'ŧ' -> "t";
+            case 'ĸ' -> "k";
+            default -> new String(Character.toChars(c));
+        }));
+        String folded = Normalizer.normalize(spelled, Normalizer.Form.NFKD).replaceAll("\\p{M}", "");
+        String out = folded.replaceAll("[^a-z0-9]", "");
         return out.isEmpty() ? "x" : out;
     }
 

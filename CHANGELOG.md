@@ -5,6 +5,19 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## 0.7.0 (unreleased)
+
+- **Emails keep every letter of a name:** letters that don't break down into
+  an ASCII letter and an accent are now spelled out the usual way, rather than
+  dropped: `ł` to `l`, `ø` to `o`, `æ` to `ae`, `ð` and `đ` to `d`, `ı` to `i`,
+  `ə` to `a`, and also `ß` to `ss`, `þ` to `th`, `œ` to `oe`, `ħ`, `ŋ`, `ŧ` and
+  `ĸ`. Władysław's email starts `wladyslaw.`, where it was `wadysaw.`; Bjørn's
+  `bjorn.`, where it was `bjrn.`. Accents still come off (`é` to `e`), and
+  hyphens and apostrophes are still left out.
+- **Seeds:** the same people, with the same names and everything else, as
+  0.6.0; only the emails of people with those letters change. 6 of seed 42's
+  first 1,000 do.
+
 ## 0.6.0 (2026-12-01)
 
 - **Region names:** each `Region` has a `description()`, a name to show a
