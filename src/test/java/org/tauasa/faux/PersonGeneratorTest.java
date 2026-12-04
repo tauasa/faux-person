@@ -82,6 +82,32 @@ class PersonGeneratorTest {
         }
     }
 
+    /** Every letter of a name reaches the email: accents come off, and the rest are spelled out. */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "Władysław, wladyslaw", "Bronisław, bronislaw", "Bjørn, bjorn", "Lætitia, laetitia",
+            "Aydın, aydin", "Guðmundur, gudmundur", "Anđela, andela", "Əliyev, aliyev", "Straße, strasse",
+            "Þórunn, thorunn", "Œuvray, oeuvray", "José, jose", "Müller, muller", "Bat-Sheva, batsheva",
+            "Ma'ayan, maayan", "O’Donnell, odonnell", "İlker, ilker", "'-', x"})
+    void anEmailSpellsOutEveryLetterOfAName(String name, String local) {
+        assertEquals(local, PersonGenerator.ascii(name));
+    }
+
+    /** No name in the bundled data loses a letter that has a usual ASCII spelling. */
+    @Test
+    void noBundledNameLosesALetterInItsEmail() {
+        for (Person p : PersonGenerator.builder().seed(11L).build().next(20_000)) {
+            String local = p.email().substring(0, p.email().indexOf('@')).replaceAll("\\d+$", "");
+            String expected = PersonGenerator.ascii(p.firstName()) + "." + PersonGenerator.ascii(p.lastName());
+            assertEquals(expected, local, p.toString());
+            for (String part : new String[] {p.firstName(), p.lastName()}) {
+                String letters = part.replaceAll("[\\s\\-'’.]", "");
+                assertTrue(PersonGenerator.ascii(part).length() >= letters.codePointCount(0, letters.length()),
+                        part + " became " + PersonGenerator.ascii(part));
+            }
+        }
+    }
+
     /**
      * A person works for a company in their region's countries; a small region's
      * people in its nearby countries (Palestine: the Arab Middle East, Central

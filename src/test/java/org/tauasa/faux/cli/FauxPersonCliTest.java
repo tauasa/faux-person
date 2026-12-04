@@ -119,7 +119,9 @@ class FauxPersonCliTest {
      * 0.4.0's: employers come from the person's region, so employer and email
      * changed from 0.3.0's and nothing else did. 0.5.0's: a person lives in their
      * employer's country, so the address of everyone with an employer outside
-     * the US changed from 0.4.0's and nothing else did.
+     * the US changed from 0.4.0's and nothing else did. 0.7.0's: emails spell out
+     * letters such as ø, æ and ł instead of dropping them, so 6 of the 1,000
+     * emails changed (bjrn.vindenes to bjorn.vindenes) and nothing else did.
      */
     @Test
     void seed42sPeopleArePinned() throws Exception {
@@ -127,7 +129,7 @@ class FauxPersonCliTest {
         String latin = String.join("\n", out.lines().skip(1)
                 .map(l -> String.join("|", java.util.Arrays.copyOf(l.split("\\|", -1), 13))).toList());
         byte[] sha = java.security.MessageDigest.getInstance("SHA-256").digest(latin.getBytes(StandardCharsets.UTF_8));
-        assertEquals("c0097c1ebdc13632d32b1d99f7c334fb3665d7800cf69fc5b37180356ad6a83b",
+        assertEquals("dde768ceb06b637e60815d1a849afaf4b9c748b69aa6b32890d6cafb301057cc",
                 java.util.HexFormat.of().formatHex(sha));
     }
 
