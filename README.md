@@ -425,6 +425,22 @@ generated and lists the data's known gaps:
 - Within a region, the first name and surname can come from different
   countries.
 
+## What the data generates
+
+faux-person can produce about **22.4 million distinct names**, and **around 5 × 10¹⁸ distinct people**. So people effectively never repeat, but names do, much sooner than 22 million might suggest.
+
+**Names.** There are 24 regions, each pairing its own first names with its own surnames.
+- Per region, that's up to 1,200 first names × up to 1,778 surname forms, counting feminine forms such as Petrova. Added up, that's 24.5 million pairs, or 22,408,006 distinct once the same spelling in two regions is counted once.
+- Every first name meets every surname form only because non-binary people (2% by default) can draw from either list. If you set that weight to 0, the count drops, since women get only feminine surnames with F/U first names, and men only masculine ones with M/U.
+- Names are drawn by how common they are, so popular ones repeat early. Use `realCompanies(true)` or not, it makes no difference to names.
+
+**People** start from a name and multiply:
+- a date of birth (default ages 18–90, about 26,700 possible days)
+- a phone number (792 area codes × 100, so 79,200)
+- an email suffix (none, or 0–99, so 101 options)
+
+Those alone give about 4.8 × 10¹⁸. The employer (8,000 companies: 4,000 in the US and 4,000 elsewhere) and the address (1,500 US street lines × house numbers 1–9999, or 7,374 international lines × 1–199) multiply it further. I didn't work out an exact figure, because the employer and the address depend on the region.
+
 ## Build and test
 
 ```bash
