@@ -5,7 +5,7 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## 0.7.0 (unreleased)
+## 0.7.0 (2026-12-05)
 
 - **4,000 US companies,** up from 1,500. After the companies with revenue on
   Wikidata and the NYSE- and Nasdaq-listed ones, they come from other US
