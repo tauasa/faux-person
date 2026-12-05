@@ -5,7 +5,7 @@ SELECT ?co ?name ?site ?hqName ?coord ?coCoord ?rev WHERE {
       ?co wdt:P17 wd:Q30; wdt:P31/wdt:P279* wd:Q4830453.
       ?co p:P2139/psv:P2139 [ wikibase:quantityAmount ?amt; wikibase:quantityUnit wd:Q4917 ].
       FILTER NOT EXISTS { ?co wdt:P576 ?dissolved }
-    } GROUP BY ?co ORDER BY DESC(?rev) LIMIT 4000 }
+    } GROUP BY ?co ORDER BY DESC(?rev) LIMIT 15000 }
   ?co rdfs:label ?name. FILTER(LANG(?name) IN ("en","mul"))
   ?co wdt:P856 ?site.
   OPTIONAL { ?co wdt:P159 ?hq. OPTIONAL { ?hq rdfs:label ?hqName. FILTER(LANG(?hqName) IN ("en","mul")) } OPTIONAL { ?hq wdt:P625 ?coord } }

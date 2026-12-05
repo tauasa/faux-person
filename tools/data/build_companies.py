@@ -1,10 +1,12 @@
 """Build us_companies_domains.txt from Wikidata query results.
 
-usage: python3 -I build_companies.py <out-dir> <limit> <geonames cities1000.txt> <geonames zip US.txt> <by-revenue.csv> [<supplement.csv>]
+usage: python3 -I build_companies.py <out-dir> <limit> <geonames cities1000.txt> <geonames zip US.txt> <source.csv>...
 
-Companies come first from by-revenue.csv (US businesses ranked by the highest
-USD revenue Wikidata holds), then from the supplement (NYSE/Nasdaq-listed US
-businesses with 5,000+ employees and no revenue on Wikidata), up to <limit>.
+Companies come from each source in turn, up to <limit>. The README's sources,
+in order: US businesses ranked by the highest USD revenue Wikidata holds;
+NYSE/Nasdaq-listed US businesses with no revenue on Wikidata, by employees;
+other US businesses with neither, by employees; then the rest with a website,
+by how many Wikipedia languages cover them.
 
 One line per company: name|HQ city|state code|domain.
 
@@ -21,8 +23,11 @@ Left out: .edu/.org/.gov/.mil domains and names like "University" or
 "Foundation", since Wikidata types some of those as businesses.
 
 Domain: the registrable part of the official website
-(corporate.exxonmobil.com -> exxonmobil.com), preferring .com. A domain
-already taken by a higher-ranked company is skipped.
+(corporate.exxonmobil.com -> exxonmobil.com), preferring .com. Marked, a
+domain keeps its first label (exxonmobil.example), so a company whose first
+label a higher-ranked company already has is skipped, and so is one whose
+first label a company in <out-dir>/intl_companies_domains.txt has, when that
+file exists.
 """
 import datetime
 import csv
@@ -144,6 +149,11 @@ def main(out, limit, places_path, postal_path, *sources):
         if p[0] not in by_name or p[4] > by_name[p[0]][4]:
             by_name[p[0]] = p
     lines, seen, dropped = [], set(), []
+    try:
+        seen.update(l.split("|")[3].split(".")[0] for l in open(f"{out}/intl_companies_domains.txt", encoding="utf-8")
+                    if not l.startswith("#"))
+    except FileNotFoundError:
+        pass
     for src in sources:
         for c in companies(src, places, by_name):
             if len(lines) >= limit:
@@ -157,9 +167,9 @@ def main(out, limit, places_path, postal_path, *sources):
             if not ok:
                 continue
             d = max(ok, key=lambda d: (d.endswith(".com"), c["domains"][d], -len(d)))
-            if d in seen:
+            if d.split(".")[0] in seen:
                 continue
-            seen.add(d)
+            seen.add(d.split(".")[0])
             city, st = c["hq"].most_common(1)[0][0]
             lines.append(f"{c['name']}|{city}|{st}|{d}")
     with open(f"{out}/us_companies_domains.txt", "w", encoding="utf-8", newline="\n") as fh:

@@ -7,6 +7,17 @@ range or a bundled file changes what a seed produces, so it's called out here
 
 ## 0.7.0 (unreleased)
 
+- **4,000 US companies,** up from 1,500. After the companies with revenue on
+  Wikidata and the NYSE- and Nasdaq-listed ones, they come from other US
+  businesses ranked by employees, then by how many Wikipedia language
+  editions have an article on them. No two companies, US or not, share a
+  marked domain (`sony.example`).
+- **Seeds:** every seed's employers and emails change, and so do the
+  addresses of people whose employer moves into or out of the US. `WESTERN`
+  people draw from every company, so about half now work and live in the US,
+  where it was about a quarter. Names, dates of birth and phones don't
+  change. 35 of seed 42's first 1,000 people change: 35 employers and emails,
+  28 addresses.
 - **Emails keep every letter of a name:** letters that don't break down into
   an ASCII letter and an accent are now spelled out the usual way, rather than
   dropped: `ł` to `l`, `ø` to `o`, `æ` to `ae`, `ð` and `đ` to `d`, `ı` to `i`,
