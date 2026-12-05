@@ -1,0 +1,12 @@
+# Hand fixes build_companies.py applies on top of Wikidata, for companies over its $2.4B revenue cutoff that
+# Wikidata leaves unplaceable or wrong. One per line: Wikidata id, action, value, why. Actions:
+#   hq     city|state, where Wikidata has no US headquarters
+#   drop   leave the company out, so a successor keeps its domain
+#   allow  keep a .org domain, for a business that has one
+# Each headquarters is the address on the company's latest SEC annual report (10-K). Check them on a rebuild.
+Q319642	hq	Houston|TX	Chevron: Wikidata has no headquarters; moved from San Ramon, CA in 2024
+Q1666331	hq	New York|NY	StoneX Group: Wikidata has no headquarters
+Q131290796	hq	Denver|CO	Liberty Energy: Wikidata has no headquarters
+Q903372	hq	Jersey City|NJ	Organon & Co.: Wikidata gives the Dutch Organon's Oss
+Q80978	drop		Hewlett-Packard: renamed HP Inc. in 2015, which keeps hp.com
+Q740999	allow		TIAA: a financial services business on tiaa.org

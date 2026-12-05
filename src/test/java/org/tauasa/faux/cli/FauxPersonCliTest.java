@@ -122,6 +122,8 @@ class FauxPersonCliTest {
      * the US changed from 0.4.0's and nothing else did. 0.7.0's: emails spell out
      * letters such as ø, æ and ł instead of dropping them, so 6 of the 1,000
      * emails changed (bjrn.vindenes to bjorn.vindenes) and nothing else did.
+     * Then 4,000 US companies in place of 1,500: 35 employers and emails, and 28
+     * of their addresses, changed, and nothing else did.
      */
     @Test
     void seed42sPeopleArePinned() throws Exception {
@@ -129,7 +131,7 @@ class FauxPersonCliTest {
         String latin = String.join("\n", out.lines().skip(1)
                 .map(l -> String.join("|", java.util.Arrays.copyOf(l.split("\\|", -1), 13))).toList());
         byte[] sha = java.security.MessageDigest.getInstance("SHA-256").digest(latin.getBytes(StandardCharsets.UTF_8));
-        assertEquals("dde768ceb06b637e60815d1a849afaf4b9c748b69aa6b32890d6cafb301057cc",
+        assertEquals("7983d27cb5997c6835294c334d57766d58c8988c35ac621d29929f1602338c02",
                 java.util.HexFormat.of().formatHex(sha));
     }
 

@@ -52,8 +52,16 @@ python3 -I tools/data/build_streets.py $D/counties.tsv $D/geonames/zip/US.txt $D
 # 4. Companies (Wikidata)
 python3 -I tools/data/wdq.py tools/data/queries/q_companies.rq        $D/wd/companies.csv
 python3 -I tools/data/wdq.py tools/data/queries/q_companies_listed.rq $D/wd/companies_listed.csv
-python3 -I tools/data/build_companies.py $OUT 1500 $D/geonames/cities/cities1000.txt $D/geonames/zip/US.txt \
-  $D/wd/companies.csv $D/wd/companies_listed.csv
+python3 -I tools/data/wdq.py tools/data/queries/q_companies_employees.rq $D/wd/companies_employees.csv
+python3 -I tools/data/wdq.py tools/data/queries/q_companies_known.rq $D/wd/companies_known.csv
+# 4,000 US companies: by revenue, then listed ones by employees, then other US
+# businesses by employees, then by Wikipedia coverage. A company whose marked
+# domain ($first-label.example) is already taken is skipped, including by
+# $OUT/intl_companies_domains.txt when it's there. us_companies_overrides.tsv
+# fixes a few companies by hand, and the build prints each US business over
+# $2.4B in revenue (about the Fortune 1000's smallest) it still leaves out.
+python3 -I tools/data/build_companies.py $OUT 4000 $D/geonames/cities/cities1000.txt $D/geonames/zip/US.txt \
+  $D/wd/companies.csv $D/wd/companies_listed.csv $D/wd/companies_employees.csv $D/wd/companies_known.csv
 # Companies outside the US: 4,000, at most 120 per country. Needs the US file
 # first, so no marked domain repeats a US one.
 python3 -I tools/data/wdq.py tools/data/queries/q_companies_intl.rq $D/wd/companies_intl.csv
@@ -61,7 +69,7 @@ curl -sSfL -o $D/public_suffix_list.dat https://publicsuffix.org/list/public_suf
 python3 -I tools/data/build_companies_intl.py $D/wd/companies_intl.csv $D/public_suffix_list.dat $OUT 120 4000
 ```
 
-The 2026-11-19 build added one step to step 4 by hand: for companies with no
+The 2026-12-05 build of the US file skipped this; the 2026-11-19 build added one step to step 4 by hand: for companies with no
 headquarters at all in QLever's copy of Wikidata, it asked the live Wikidata
 Query Service for their `P159`, `P131` or `P276` place names and added those
 as `hqName`. That placed 58 more companies. Without it, the file has the same
