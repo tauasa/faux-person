@@ -380,7 +380,7 @@ Chang-hun Kim (김창훈)
 
 $ ./faux-company.sh -n 2 --seed 42
 United Microelectronics Corporation [faux], Zhunan Township, TW (umc.example)
-Interactive Brokers LLC - ATS [faux], Greenwich, CT (interactivebrokers.example)
+Mediacom [faux], Kiryas Joel, NY (mediacomcable.example)
 ```
 
 | Script | Also takes | `pipe` columns | `json` fields |

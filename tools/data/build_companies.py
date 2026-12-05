@@ -19,6 +19,11 @@ neighbourhood (feature code PPLX, such as Hell's Kitchen) moves to the most
 populous place within 40 km, which is the city it belongs to.
 Names with control or invisible format characters are left out too.
 
+us_companies_overrides.tsv, beside this script, fixes a few companies by
+hand: a headquarters Wikidata lacks, a predecessor to leave out, a .org
+business to keep. Each US business over CUTOFF in revenue (about the Fortune
+1000's smallest) that still isn't in the file is printed with the reason.
+
 Left out: .edu/.org/.gov/.mil domains and names like "University" or
 "Foundation", since Wikidata types some of those as businesses.
 
@@ -36,6 +41,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter, OrderedDict
+from pathlib import Path
 from urllib.parse import urlparse
 
 ABBR = {"Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA",
@@ -53,6 +59,7 @@ NON_COMMERCIAL_TLDS = (".edu", ".org", ".gov", ".mil")
 NOT_A_COMPANY = re.compile(r"\b(University|College|School|Schools|Society|Foundation|Association|Hospital|"
                            r"Museum|Church|Diocese|Charities|Council|Agency|Department|Authority|Commission|"
                            r"Institute|Academy|Library|Orchestra|Opera|YMCA|YWCA|Postal Service)\b", re.I)
+CUTOFF = 2.4e9  # USD revenue: about the smallest in the Fortune 1000
 POINT = re.compile(r"POINT\(([-0-9.eE]+) ([-0-9.eE]+)\)")
 
 
@@ -123,11 +130,21 @@ def _resolve(places, by_name, hq_name, point):
     return min(small)[1] if small else None
 
 
+def load_overrides():
+    """{wikidata id: (action, value)} from us_companies_overrides.tsv."""
+    out = {}
+    for line in open(Path(__file__).with_name("us_companies_overrides.tsv"), encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            qid, action, value, _ = line.rstrip("\n").split("\t")
+            out[qid] = (action, value)
+    return out
+
+
 def companies(path, places, by_name):
     cos = OrderedDict()
     for r in csv.DictReader(open(path, encoding="utf-8")):
-        c = cos.setdefault(r["co"], {"name": r["name"], "rank": float(r["rev"]),
-                                    "domains": Counter(), "hq": Counter()})
+        c = cos.setdefault(r["co"], {"id": r["co"].rsplit("/", 1)[-1], "name": r["name"], "rank": float(r["rev"]),
+                                    "big": path == SOURCES[0], "domains": Counter(), "hq": Counter()})
         d = domain(r["site"])
         if d:
             c["domains"][d] += 1
@@ -139,7 +156,13 @@ def companies(path, places, by_name):
     return sorted(cos.values(), key=lambda c: -c["rank"])
 
 
+SOURCES = []  # the source files, in order; the first is by revenue
+
+
 def main(out, limit, places_path, postal_path, *sources):
+    SOURCES[:] = sources
+    overrides = load_overrides()
+    missed = {}  # companies over CUTOFF left out: name -> why
     for line in open(postal_path, encoding="utf-8"):
         f = line.split("\t")
         POSTAL.add((f[2].lower(), f[4]))
@@ -158,16 +181,28 @@ def main(out, limit, places_path, postal_path, *sources):
         for c in companies(src, places, by_name):
             if len(lines) >= limit:
                 break
+            action, value = overrides.get(c["id"], (None, None))
+            big = c["big"] and c["rank"] >= CUTOFF
+            if action == "drop":
+                continue
+            if action == "hq":
+                c["hq"] = Counter({tuple(value.split("|")): 1})
             if not c["domains"] or not c["hq"] or "|" in c["name"] or not clean(c["name"]):
                 dropped.append(c["name"])
+                if big:
+                    missed[c["name"]] = "no website" if not c["domains"] else "no US headquarters"
                 continue
             if NOT_A_COMPANY.search(c["name"]):
                 continue
-            ok = [d for d in c["domains"] if not d.endswith(NON_COMMERCIAL_TLDS)]
+            ok = [d for d in c["domains"] if action == "allow" or not d.endswith(NON_COMMERCIAL_TLDS)]
             if not ok:
+                if big:
+                    missed[c["name"]] = "only a non-commercial domain: " + ", ".join(c["domains"])
                 continue
             d = max(ok, key=lambda d: (d.endswith(".com"), c["domains"][d], -len(d)))
             if d.split(".")[0] in seen:
+                if big:
+                    missed[c["name"]] = d.split(".")[0] + ".example is taken"
                 continue
             seen.add(d.split(".")[0])
             city, st = c["hq"].most_common(1)[0][0]
@@ -177,6 +212,9 @@ def main(out, limit, places_path, postal_path, *sources):
                  f"see NOTICE; built {datetime.date.today().isoformat()}\n")
         fh.write("\n".join(lines) + "\n")
     print(len(lines), "companies;", len(dropped), "left out for no placeable HQ, e.g.", dropped[:12])
+    print(len(missed), "over $%.1fB in revenue left out:" % (CUTOFF / 1e9))
+    for name, why in missed.items():
+        print("  %s: %s" % (name, why))
 
 
 if __name__ == "__main__":

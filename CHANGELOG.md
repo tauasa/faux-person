@@ -12,6 +12,15 @@ range or a bundled file changes what a seed produces, so it's called out here
   businesses ranked by employees, then by how many Wikipedia language
   editions have an article on them. No two companies, US or not, share a
   marked domain (`sony.example`).
+- **Every large US business:** each US business Wikidata gives more than
+  $2.4 billion in revenue, about the Fortune 1000's smallest, is included,
+  with a website and a US headquarters. A few headquarters Wikidata lacks or
+  gets wrong (Chevron, StoneX, Liberty Energy, Organon) come from the
+  companies' SEC filings, HP Inc. keeps `hp.com` in place of the old
+  Hewlett-Packard, and TIAA keeps `tiaa.org`. Left out are nonprofits such as
+  Mayo Clinic, companies headquartered abroad (Willis Towers Watson,
+  Mallinckrodt), Perspecta, which no longer exists, and Boeing's divisions,
+  since Boeing is in.
 - **Seeds:** every seed's employers and emails change, and so do the
   addresses of people whose employer moves into or out of the US. `WESTERN`
   people draw from every company, so about half now work and live in the US,

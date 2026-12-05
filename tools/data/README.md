@@ -57,7 +57,9 @@ python3 -I tools/data/wdq.py tools/data/queries/q_companies_known.rq $D/wd/compa
 # 4,000 US companies: by revenue, then listed ones by employees, then other US
 # businesses by employees, then by Wikipedia coverage. A company whose marked
 # domain ($first-label.example) is already taken is skipped, including by
-# $OUT/intl_companies_domains.txt when it's there.
+# $OUT/intl_companies_domains.txt when it's there. us_companies_overrides.tsv
+# fixes a few companies by hand, and the build prints each US business over
+# $2.4B in revenue (about the Fortune 1000's smallest) it still leaves out.
 python3 -I tools/data/build_companies.py $OUT 4000 $D/geonames/cities/cities1000.txt $D/geonames/zip/US.txt \
   $D/wd/companies.csv $D/wd/companies_listed.csv $D/wd/companies_employees.csv $D/wd/companies_known.csv
 # Companies outside the US: 4,000, at most 120 per country. Needs the US file

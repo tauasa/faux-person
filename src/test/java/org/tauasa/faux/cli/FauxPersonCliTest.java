@@ -131,7 +131,7 @@ class FauxPersonCliTest {
         String latin = String.join("\n", out.lines().skip(1)
                 .map(l -> String.join("|", java.util.Arrays.copyOf(l.split("\\|", -1), 13))).toList());
         byte[] sha = java.security.MessageDigest.getInstance("SHA-256").digest(latin.getBytes(StandardCharsets.UTF_8));
-        assertEquals("b7987afae882bfe2b82d2a5ac74d840430c98197138ce2a865524e13c1f9a58b",
+        assertEquals("7983d27cb5997c6835294c334d57766d58c8988c35ac621d29929f1602338c02",
                 java.util.HexFormat.of().formatHex(sha));
     }
 

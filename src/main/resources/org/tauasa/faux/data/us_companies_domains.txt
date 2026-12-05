@@ -10,6 +10,7 @@ CVS Health|West Warwick|RI|cvshealth.com
 Berkshire Hathaway|Omaha|NE|berkshirehathaway.com
 Microsoft|Redmond|WA|microsoft.com
 Costco|Issaquah|WA|costco.com
+Chevron Corporation|Houston|TX|chevron.com
 Cencora|Chesterbrook|PA|cencora.com
 Nvidia|Santa Clara|CA|nvidia.com
 Meta Platforms|Menlo Park|CA|meta.com
@@ -30,7 +31,6 @@ Cargill|Minnetonka|MN|cargill.com
 Centene Corporation|St. Louis|MO|centene.com
 Verizon Communications|New York City|NY|verizon.com
 Walgreens Boots Alliance|Deerfield|IL|walgreensbootsalliance.com
-Hewlett-Packard|Palo Alto|CA|hp.com
 Comcast|Philadelphia|PA|cmcsa.com
 Fannie Mae|Chillum|MD|fanniemae.com
 Bank of America|Charlotte|NC|bankofamerica.com
@@ -69,6 +69,7 @@ Bunge Limited|White Plains|NY|bunge.com
 Caterpillar|Irving|TX|caterpillar.com
 Merck & Co.|Rahway|NJ|merck.com
 Broadcom|Palo Alto|CA|broadcom.com
+HP Inc.|Palo Alto|CA|hp.com
 Morgan Stanley|New York City|NY|morganstanley.com
 Delta Air Lines|Atlanta|GA|delta.com
 Deere & Company|Moline|IL|deere.com
@@ -83,6 +84,7 @@ Dow Inc.|Midland|MI|dow.com
 Publix|Lakeland|FL|publix.com
 Tyson Foods|Springdale|AR|tyson.com
 Mondelez International|Chicago|IL|mondelezinternational.com
+StoneX|New York|NY|stonex.com
 Charter Communications|Stamford|CT|charter.com
 Nationwide Mutual Insurance Company|Columbus|OH|nationwide.com
 American Express|New York City|NY|americanexpress.com
@@ -105,6 +107,7 @@ Abbott Laboratories|North Chicago|IL|abbott.com
 Kohlberg Kravis Roberts|New York City|NY|kkr.com
 Plains All American Pipeline|Houston|TX|plainsallamerican.com
 Honeywell|Charlotte|NC|honeywell.com
+TIAA|New York City|NY|tiaa.org
 Nucor|Charlotte|NC|nucor.com
 Hess Corporation|New York City|NY|hess.com
 Northrop Grumman Corporation|Falls Church|VA|northropgrumman.com
@@ -318,6 +321,7 @@ Zoetis|Florham Park|NJ|zoetis.com
 Citizens Financial Group|Providence|RI|citizensbank.com
 Palo Alto Networks|Santa Clara|CA|paloaltonetworks.com
 Coinbase|San Francisco|CA|coinbase.com
+Organon & Co.|Jersey City|NJ|organon.com
 Rockwell Automation|Milwaukee|WI|rockwellautomation.com
 T. Rowe Price|Baltimore|MD|troweprice.com
 Suffolk Construction Company|Boston|MA|suffolk.com
@@ -372,6 +376,7 @@ Kind Snacks|Utica|NY|kindsnacks.com
 Domino's Pizza|Ann Arbor|MI|dominos.com
 Herbalife|Madera|CA|herbalife.com
 Regions Financial Corporation|Birmingham|AL|regions.com
+Liberty Energy|Denver|CO|libertyenergy.com
 Flowserve|Irving|TX|flowserve.com
 NCR Corporation|Atlanta|GA|ncrvoyix.com
 Anthropic|San Francisco|CA|anthropic.com
@@ -3994,8 +3999,3 @@ Sizzler|Mission Viejo|CA|sizzler.com
 Zero Gravity Corporation|Arlington|VA|gozerog.com
 Zero Motorcycles|Scotts Valley|CA|zeromotorcycles.com
 OTC Markets Group|New York City|NY|otcmarkets.com
-Ovation Guitar Company|Torrington|CT|ovationguitars.com
-Rezvani Motors|Madera|CA|rezvanimotors.com
-Young & Rubicam|Philadelphia|PA|yr.com
-Pinnacle Systems|Mountain View|CA|pinnaclesys.com
-Soros Fund Management|New York City|NY|sorosfundmgmt.com
