@@ -5,6 +5,13 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## Unreleased
+
+- **`CompanyGenerator.all()`:** every company once, US companies first, in
+  the data's order, marked unless `realCompanies` is on. For a list to browse
+  or filter rather than a random draw. It draws nothing, so **no seed's output
+  changes**.
+
 ## 0.7.0 (2026-12-05)
 
 - **4,000 US companies,** up from 1,500. After the companies with revenue on
