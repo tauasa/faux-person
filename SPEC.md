@@ -163,7 +163,10 @@ Company c = companies.next();
 
 Both have `seed()`, `next()`, `next(int)`, `stream()` and `split()` as above,
 plus `NameGenerator.generateListOfRandomNames(n[, region])` and
-`CompanyGenerator.generateListOfRandomCompanies(n)`. `NameGenerator` makes
+`CompanyGenerator.generateListOfRandomCompanies(n)`. `CompanyGenerator.all()`
+(0.8.0) gives every company once, in the data's order (the US file, then the
+international one), marked as `next()` marks it; it draws nothing, so it leaves
+the sequence alone. `NameGenerator` makes
 draws 1 to 4 of the table above for each name, and `CompanyGenerator` draw 6
 for each company. `PersonGenerator` calls the same code for those steps, so a
 seed's first name is its first person's name. A name is drawn for a gender,
@@ -352,7 +355,7 @@ the bundled files' shape.
 | Non-binary people's first names split about 50/50 between women's and men's names | Non-binary names lean toward one gender again |
 | `NameGenerator`: replay by seed, names from the chosen region, `(1,0,0)` gives women's names and feminine surnames, `split()`, `dataDirectory`, and a seed's first name equals its first person's | Names drift from how people are drawn |
 | Native names: every South Korean line carries one Hangul name; each region's native spellings are in its script and cover at least the floor `DataSetTest` sets, and regions without a script have none; a Korean name's Hangul comes from its own lines, surname first, and Japanese too; Russian women get the feminine native form and men the masculine; in mixed people only regions with a script have one, and emails stay ASCII; a plain surname file gives none; the fourth and fifth fields parse and an empty one is rejected; each CLI format shows it | A name loses or mismatches its script, a woman gets a man's form, or an email picks up a native script |
-| `CompanyGenerator`: replay by seed, marked by default, `realCompanies` changes only the marks, `split()`, `dataDirectory` | A default company could deliver mail, or the switch changes which company is drawn |
+| `CompanyGenerator`: replay by seed, marked by default, `realCompanies` changes only the marks, `split()`, `dataDirectory`; `all()` is every company once in the data's order, marked as `next()` marks, and draws nothing | A default company could deliver mail, or the switch changes which company is drawn |
 | Employers: each region's people work for companies in its countries, small regions' in nearby ones (no Palestinian works for an Israeli company), and `WESTERN`'s for any; an empty international file leaves only US employers; every international company's country is a current ISO code; a golden hash pins seed 42's first 1,000 people's Latin columns | Employers drift from the person's region, or a seed's people change without a CHANGELOG line |
 | Name and company CLIs: formats, replay, `--data-dir`, bad arguments exit 2, a bad data file exits 1, `--real-companies` | Their contract breaks |
 

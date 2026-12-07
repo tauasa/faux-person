@@ -210,6 +210,10 @@ is on. Both builders take `dataDirectory` as well, and
 `NameGenerator.generateListOfRandomNames(n, region)` and
 `CompanyGenerator.generateListOfRandomCompanies(n)` give a list in one line.
 
+From 0.8.0, `companies.all()` gives every company once, US companies first
+and in the data's order, marked unless `realCompanies` is on. It draws
+nothing, so it doesn't change the companies a seed gives.
+
 ### Quick lists
 
 For a list in one line, use a static method. It uses the defaults (ages 18 to

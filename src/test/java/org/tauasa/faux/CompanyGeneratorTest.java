@@ -94,4 +94,32 @@ class CompanyGeneratorTest {
         assertEquals(25, CompanyGenerator.generateListOfRandomCompanies(25).size());
         assertEquals(10, CompanyGenerator.builder().build().stream().limit(10).count());
     }
+
+    @Test
+    void allGivesEveryCompanyOnceInTheDataOrder() {
+        List<Company> real = CompanyGenerator.builder().realCompanies(true).build().all();
+        assertEquals(DATA.companies, real);
+        assertEquals(real.size(), Set.copyOf(real).size(), "no two are equal");
+        assertTrue(real.size() > 7_000, "the US and international companies: " + real.size());
+        assertThrows(UnsupportedOperationException.class, () -> real.add(real.get(0)));
+    }
+
+    @Test
+    void allIsMarkedByDefaultAsNextIs() {
+        List<Company> marked = CompanyGenerator.builder().build().all();
+        assertEquals(DATA.companies.size(), marked.size());
+        for (int i = 0; i < marked.size(); i++) {
+            Company c = DATA.companies.get(i);
+            assertEquals(new Company(c.name() + " [faux]", c.address(), CompanyGenerator.exampleDomain(c.domain())),
+                    marked.get(i));
+        }
+        assertEquals(marked.size(), marked.stream().map(Company::domain).distinct().count(), "no shared domain");
+    }
+
+    @Test
+    void allDrawsNothing() {
+        CompanyGenerator gen = CompanyGenerator.builder().seed(42).build();
+        gen.all();
+        assertEquals(CompanyGenerator.builder().seed(42).build().next(100), gen.next(100));
+    }
 }

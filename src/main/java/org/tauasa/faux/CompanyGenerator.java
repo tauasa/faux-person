@@ -97,6 +97,20 @@ public final class CompanyGenerator {
     }
 
     /**
+     * Every company once, in the data's order: the US companies, then the
+     * others, as their files list them. Marked unless {@code realCompanies} is
+     * on, as {@link #next()} marks them. It draws nothing, so the companies
+     * {@link #next()} makes afterwards are the same as without it. No two are
+     * equal: the bundled files give every company its own name and domain.
+     *
+     * @return an unmodifiable list of every company
+     * @since 0.8.0
+     */
+    public List<Company> all() {
+        return data.companies.stream().map(c -> mark(c, realCompanies)).toList();
+    }
+
+    /**
      * A new generator with the same settings and its own reproducible
      * sequence, for another thread. Splitting draws from this generator, so it
      * changes the companies this one makes afterwards.
@@ -132,7 +146,11 @@ public final class CompanyGenerator {
      * {@code real}. One draw from {@code random}.
      */
     static Company draw(List<Company> companies, boolean real, SplittableRandom random) {
-        Company c = companies.get(random.nextInt(companies.size()));
+        return mark(companies.get(random.nextInt(companies.size())), real);
+    }
+
+    /** The company as it is when {@code real}, else marked: {@code " [faux]"} and a {@code .example} domain. */
+    private static Company mark(Company c, boolean real) {
         return real ? c : new Company(c.name() + " [faux]", c.address(), exampleDomain(c.domain()));
     }
 
