@@ -5,7 +5,7 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## Unreleased
+## 0.8.0 (2026-12-06)
 
 - **`CompanyGenerator.all()`:** every company once, US companies first, in
   the data's order, marked unless `realCompanies` is on. For a list to browse
