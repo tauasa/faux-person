@@ -35,6 +35,11 @@ public final class PersonGenerator {
 
     private final long seed;
     private final SplittableRandom random;
+    /**
+     * Draws job titles, apart from {@link #random}, so adding them in 0.9.0
+     * left every other field of every seed's people as it was.
+     */
+    private final SplittableRandom jobs;
     private final int minAge;
     private final int maxAge;
     private final int[] genderWeights;
@@ -43,11 +48,15 @@ public final class PersonGenerator {
     private final DataSet data;
     private final boolean realCompanies;
 
-    private PersonGenerator(long seed, SplittableRandom random, int minAge, int maxAge,
+    /** Mixed into the seed to start the job-title stream: "JOBTITLE" in ASCII. */
+    private static final long JOB_STREAM = 0x4A4F425449544C45L;
+
+    private PersonGenerator(long seed, SplittableRandom random, SplittableRandom jobs, int minAge, int maxAge,
                             int[] genderWeights, Region region, Clock clock, DataSet data,
                             boolean realCompanies) {
         this.seed = seed;
         this.random = random;
+        this.jobs = jobs;
         this.minAge = minAge;
         this.maxAge = maxAge;
         this.genderWeights = genderWeights.clone();
@@ -93,7 +102,8 @@ public final class PersonGenerator {
         String email = emailLocalPart(name.firstName(), name.lastName()) + "@" + employer.domain();
         String phone = String.format(Locale.ROOT, "(%03d) 555-01%02d", pickAreaCode(), random.nextInt(100));
         Address address = addressIn(employer.address());
-        return new Person(name, drawn.gender(), drawn.region(), dob, email, phone, address, employer);
+        String jobTitle = data.jobTitles.get(jobs.nextInt(data.jobTitles.size()));
+        return new Person(name, drawn.gender(), drawn.region(), dob, email, phone, address, employer, jobTitle);
     }
 
     /**
@@ -173,8 +183,8 @@ public final class PersonGenerator {
      * @return the new generator
      */
     public PersonGenerator split() {
-        return new PersonGenerator(seed, random.split(), minAge, maxAge, genderWeights, region, clock, data,
-                realCompanies);
+        return new PersonGenerator(seed, random.split(), jobs.split(), minAge, maxAge, genderWeights, region, clock,
+                data, realCompanies);
     }
 
     // ---- One-line conveniences -------------------------------------------
@@ -660,8 +670,8 @@ public final class PersonGenerator {
             NameGenerator.checkGenderWeights(genderWeights);
             long s = seed != null ? seed : new SplittableRandom().nextLong();
             DataSet data = dataDirectory == null ? DataSet.get() : DataSet.load(dataDirectory);
-            return new PersonGenerator(s, new SplittableRandom(s), minAge, maxAge, genderWeights, region, clock, data,
-                    realCompanies);
+            return new PersonGenerator(s, new SplittableRandom(s), new SplittableRandom(s ^ JOB_STREAM), minAge, maxAge,
+                    genderWeights, region, clock, data, realCompanies);
         }
     }
 }

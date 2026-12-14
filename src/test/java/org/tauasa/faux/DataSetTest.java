@@ -195,9 +195,17 @@ class DataSetTest {
      * decode, Unix line endings, and no stray whitespace around fields.
      */
     @Test
+    void thereAreSeveralHundredDistinctJobTitles() {
+        List<String> titles = DataSet.get().jobTitles;
+        assertTrue(titles.size() >= 300, "job titles: " + titles.size());
+        assertEquals(titles.size(), titles.stream().map(t -> t.toLowerCase(java.util.Locale.ROOT)).distinct().count(),
+                "a job title is listed twice");
+    }
+
+    @Test
     void everyDataFileIsCleanUnicode() throws Exception {
         List<java.nio.file.Path> files = allDataFiles();
-        assertTrue(files.size() >= 51, "data files: " + files.size());
+        assertTrue(files.size() >= 52, "data files: " + files.size());
         for (java.nio.file.Path p : files) {
             String name = p.getFileName().toString();
             byte[] raw = java.nio.file.Files.readAllBytes(p);
@@ -266,7 +274,7 @@ class DataSetTest {
     void everyDataFileStartsWithAHeader() throws Exception {
         for (java.nio.file.Path p : allDataFiles()) {
             String first = java.nio.file.Files.readString(p).lines().findFirst().orElse("");
-            assertTrue(first.matches("# [^;]+\\|[^;]+(; [^;]+)+; built \\d{4}-\\d{2}-\\d{2}"), p + ": " + first);
+            assertTrue(first.matches("# [a-z_]+(\\|[^;]+)?(; [^;]+)+; built \\d{4}-\\d{2}-\\d{2}"), p + ": " + first);
         }
     }
 

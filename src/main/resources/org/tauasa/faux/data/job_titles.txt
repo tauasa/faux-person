@@ -1,0 +1,394 @@
+# title; common job titles across many fields, written by hand for faux-person and drawn uniformly; built 2026-12-14
+Account Executive
+Account Manager
+Accountant
+Accounts Payable Clerk
+Accounts Receivable Specialist
+Actuary
+Administrative Assistant
+Advertising Manager
+Aerospace Engineer
+Agricultural Engineer
+Agronomist
+Air Traffic Controller
+Aircraft Mechanic
+Airline Pilot
+Animator
+Anthropologist
+Application Developer
+Appraiser
+Architect
+Archivist
+Art Director
+Assistant Principal
+Astronomer
+Athletic Trainer
+Audiologist
+Auditor
+Automotive Technician
+Backend Developer
+Baker
+Bank Teller
+Barista
+Bartender
+Benefits Administrator
+Biochemist
+Bioinformatics Scientist
+Biologist
+Biomedical Engineer
+Bookkeeper
+Branch Manager
+Brand Manager
+Bricklayer
+Budget Analyst
+Building Inspector
+Bus Driver
+Business Analyst
+Business Development Manager
+Butcher
+Buyer
+Cabinetmaker
+Call Center Agent
+Camera Operator
+Car Salesperson
+Cardiologist
+Carpenter
+Cartographer
+Case Manager
+Cashier
+Catering Manager
+Chef
+Chemical Engineer
+Chemist
+Chief Executive Officer
+Chief Financial Officer
+Chief Information Officer
+Chief Marketing Officer
+Chief Operating Officer
+Chief Technology Officer
+Child Care Worker
+Chiropractor
+Civil Engineer
+Claims Adjuster
+Clinical Research Coordinator
+Cloud Architect
+Coach
+Columnist
+Commercial Pilot
+Communications Director
+Community Manager
+Compliance Officer
+Computer Systems Analyst
+Concierge
+Construction Manager
+Consultant
+Content Strategist
+Content Writer
+Contract Manager
+Controller
+Copy Editor
+Copywriter
+Corporate Lawyer
+Cost Estimator
+Counselor
+Court Reporter
+Credit Analyst
+Crime Scene Investigator
+Curator
+Customer Service Representative
+Customer Success Manager
+Customs Broker
+Cybersecurity Analyst
+Data Analyst
+Data Architect
+Data Engineer
+Data Scientist
+Database Administrator
+Dental Assistant
+Dental Hygienist
+Dentist
+Dermatologist
+Designer
+Detective
+DevOps Engineer
+Dietitian
+Director of Engineering
+Director of Finance
+Director of Human Resources
+Director of Operations
+Dispatcher
+Doctor
+Drafter
+Economist
+Editor
+Electrical Engineer
+Electrician
+Elementary School Teacher
+Emergency Medical Technician
+Engineering Manager
+Environmental Engineer
+Environmental Scientist
+Epidemiologist
+Equipment Operator
+Escrow Officer
+Event Planner
+Executive Assistant
+Executive Chef
+Facilities Manager
+Farm Manager
+Farmer
+Fashion Designer
+Film Editor
+Financial Advisor
+Financial Analyst
+Financial Planner
+Firefighter
+Fitness Instructor
+Flight Attendant
+Florist
+Food Scientist
+Forensic Scientist
+Forester
+Freight Coordinator
+Frontend Developer
+Fundraiser
+Funeral Director
+Game Designer
+Game Developer
+General Contractor
+General Manager
+Genetic Counselor
+Geographer
+Geologist
+Graphic Designer
+Groundskeeper
+Hairdresser
+Health and Safety Officer
+Help Desk Technician
+Historian
+Home Health Aide
+Hotel Manager
+Housekeeper
+HR Generalist
+HR Manager
+HVAC Technician
+Hydrologist
+Illustrator
+Industrial Designer
+Industrial Engineer
+Information Security Manager
+Insurance Agent
+Insurance Underwriter
+Interior Designer
+Internal Auditor
+Interpreter
+Inventory Manager
+Investment Banker
+IT Manager
+IT Support Specialist
+Janitor
+Jeweler
+Journalist
+Judge
+Kindergarten Teacher
+Lab Technician
+Landscape Architect
+Landscaper
+Lawyer
+Legal Assistant
+Librarian
+Licensed Practical Nurse
+Lifeguard
+Line Cook
+Loan Officer
+Locksmith
+Logistics Coordinator
+Logistics Manager
+Machine Learning Engineer
+Machinist
+Maintenance Technician
+Management Consultant
+Manufacturing Engineer
+Marine Biologist
+Market Research Analyst
+Marketing Coordinator
+Marketing Manager
+Marketing Specialist
+Massage Therapist
+Materials Engineer
+Mathematician
+Mechanical Engineer
+Media Planner
+Medical Assistant
+Medical Coder
+Medical Laboratory Scientist
+Meteorologist
+Microbiologist
+Middle School Teacher
+Midwife
+Mining Engineer
+Mobile Developer
+Mortgage Broker
+Museum Educator
+Music Teacher
+Musician
+Network Administrator
+Network Engineer
+Neurologist
+News Anchor
+Nuclear Engineer
+Nurse Practitioner
+Nursing Assistant
+Nutritionist
+Obstetrician
+Occupational Therapist
+Office Manager
+Operations Analyst
+Operations Manager
+Optician
+Optometrist
+Oral Surgeon
+Orthodontist
+Painter
+Paralegal
+Paramedic
+Park Ranger
+Patent Attorney
+Payroll Specialist
+Pediatrician
+Penetration Tester
+Personal Trainer
+Pharmacist
+Pharmacy Technician
+Photographer
+Physical Therapist
+Physician Assistant
+Physicist
+Piano Tuner
+Plant Manager
+Plumber
+Podcast Producer
+Police Officer
+Political Scientist
+Postal Carrier
+Preschool Teacher
+Principal
+Private Investigator
+Process Engineer
+Procurement Manager
+Producer
+Product Designer
+Product Manager
+Product Owner
+Production Supervisor
+Professor
+Program Manager
+Project Coordinator
+Project Manager
+Proofreader
+Property Manager
+Prosecutor
+Psychiatrist
+Psychologist
+Public Defender
+Public Relations Specialist
+Purchasing Agent
+QA Engineer
+Quality Assurance Analyst
+Quality Control Inspector
+Quantity Surveyor
+Radiologic Technologist
+Radiologist
+Real Estate Agent
+Real Estate Appraiser
+Receptionist
+Recruiter
+Registered Nurse
+Reporter
+Research Assistant
+Research Scientist
+Respiratory Therapist
+Restaurant Manager
+Retail Manager
+Risk Analyst
+Risk Manager
+Roofer
+Safety Manager
+Sales Associate
+Sales Director
+Sales Engineer
+Sales Manager
+Sales Representative
+School Counselor
+Scrum Master
+Secondary School Teacher
+Security Engineer
+Security Guard
+Senior Accountant
+Senior Software Engineer
+Server
+Sheet Metal Worker
+Site Reliability Engineer
+Social Media Manager
+Social Worker
+Sociologist
+Software Architect
+Software Developer
+Software Engineer
+Solutions Architect
+Sommelier
+Sound Engineer
+Special Education Teacher
+Speech-Language Pathologist
+Sports Coach
+Staff Engineer
+Statistician
+Store Manager
+Structural Engineer
+Substitute Teacher
+Supply Chain Analyst
+Supply Chain Manager
+Surgeon
+Surveyor
+Systems Administrator
+Systems Engineer
+Talent Acquisition Specialist
+Tax Advisor
+Tax Preparer
+Teacher
+Teaching Assistant
+Technical Lead
+Technical Support Engineer
+Technical Writer
+Telecommunications Technician
+Test Engineer
+Therapist
+Tile Setter
+Tour Guide
+Toxicologist
+Training Coordinator
+Translator
+Transportation Planner
+Travel Agent
+Tree Surgeon
+Truck Driver
+Tutor
+UI Designer
+Urban Planner
+User Researcher
+UX Designer
+Veterinarian
+Veterinary Technician
+Video Editor
+Video Producer
+Visual Merchandiser
+Waiter
+Warehouse Associate
+Warehouse Manager
+Web Designer
+Web Developer
+Welder
+Wind Turbine Technician
+Writer
+Youth Worker
+Zoologist
