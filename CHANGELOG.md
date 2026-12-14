@@ -5,7 +5,7 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## Unreleased
+## 0.9.0 (2026-12-14)
 
 - **Job titles:** `Person` gains `jobTitle`, its last component, drawn
   uniformly from 393 common titles in the new `job_titles.txt`
