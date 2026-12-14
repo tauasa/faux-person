@@ -165,7 +165,7 @@ class PersonGeneratorTest {
             assertEquals(r.employer().name() + " [faux]", m.employer().name());
             assertEquals(r.email().substring(0, r.email().indexOf('@')), m.email().substring(0, m.email().indexOf('@')));
             assertEquals(new Person(r.name(), r.gender(), r.region(), r.dateOfBirth(),
-                    m.email(), r.phone(), r.address(), m.employer()), m);
+                    m.email(), r.phone(), r.address(), m.employer(), r.jobTitle()), m);
         }
         // split() carries the setting.
         assertTrue(DATA.companies.contains(gen(7).realCompanies(true).build().split().next().employer()));
@@ -442,6 +442,32 @@ class PersonGeneratorTest {
                 () -> PersonGenerator.generateListOfRandomPeopleFromAroundTheWorld(-1, 3));
         assertThrows(IllegalArgumentException.class,
                 () -> PersonGenerator.generateListOfRandomPeopleFromAroundTheWorld(4, 3));
+    }
+
+    @Test
+    void jobTitlesComeFromTheBundledList() {
+        Set<String> titles = Set.copyOf(DATA.jobTitles);
+        List<Person> people = gen(11).build().next(2000);
+        people.forEach(p -> assertTrue(titles.contains(p.jobTitle()), p.jobTitle()));
+        assertTrue(people.stream().map(Person::jobTitle).distinct().count() > 300, "too few distinct titles");
+    }
+
+    /**
+     * Job titles come from a stream of their own, so the titles can change and
+     * nothing else about anyone does: every seed's people are 0.8.0's, each with a title.
+     */
+    @Test
+    void jobTitlesChangeNothingElseAboutAnyone(@TempDir Path dir) throws Exception {
+        Files.writeString(dir.resolve("job_titles.txt"), "# title\nAstronaut\n");
+        List<Person> bundled = gen(25).build().next(300);
+        List<Person> astronauts = gen(25).dataDirectory(dir).build().next(300);
+        for (int i = 0; i < bundled.size(); i++) {
+            Person a = bundled.get(i);
+            Person b = astronauts.get(i);
+            assertEquals("Astronaut", b.jobTitle());
+            assertEquals(new Person(a.name(), a.gender(), a.region(), a.dateOfBirth(), a.email(), a.phone(),
+                    a.address(), a.employer(), "Astronaut"), b);
+        }
     }
 
     @Test

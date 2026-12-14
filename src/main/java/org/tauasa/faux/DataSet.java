@@ -93,6 +93,8 @@ final class DataSet {
     final List<Street> streets;
     /** Streets outside the US, by ISO 3166-1 alpha-2 country code. */
     private final Map<String, List<Street>> intlStreets;
+    /** Job titles, drawn uniformly. */
+    final List<String> jobTitles;
 
     /** Under the package, so the generic file names can't collide with another jar's. */
     private static final String RESOURCE_DIR = "/org/tauasa/faux/data/";
@@ -140,6 +142,7 @@ final class DataSet {
                     "SL", "SO", "ZA", "SS", "SD", "TZ", "TG", "TN", "UG", "ZM", "ZW", "EH"));
     static final String STREETS = "us_street_names_city_state_zip.txt";
     static final String INTL_STREETS = "intl_streets.txt";
+    static final String JOB_TITLES = "job_titles.txt";
 
     private static volatile DataSet instance;
 
@@ -200,6 +203,7 @@ final class DataSet {
         names.add(INTL_COMPANIES);
         names.add(STREETS);
         names.add(INTL_STREETS);
+        names.add(JOB_TITLES);
         return List.copyOf(names);
     }
 
@@ -236,6 +240,12 @@ final class DataSet {
         }
         abroad.replaceAll((k, v) -> List.copyOf(v));
         intlStreets = Map.copyOf(abroad);
+        jobTitles = read(JOB_TITLES, 1, f -> {
+            if (f[0].isEmpty()) {
+                throw new IllegalArgumentException("a job title must not be empty");
+            }
+            return f[0];
+        });
     }
 
     /**

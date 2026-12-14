@@ -33,5 +33,8 @@ Each file's first line gives its build date.
    A work of the US Government, not subject to copyright in the United States.
    - us_street_names_city_state_zip.txt: street names and ZIP codes.
 
+job_titles.txt has no outside source: it's a list of common job titles
+written by hand for faux-person on 2026-12-14.
+
 Each data file's selection method is described in SPEC.md and in the
 docstring of the script that builds it.

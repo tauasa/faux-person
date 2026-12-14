@@ -5,6 +5,22 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## Unreleased
+
+- **Job titles:** `Person` gains `jobTitle`, its last component, drawn
+  uniformly from 393 common titles in the new `job_titles.txt`
+  (`Microbiologist`, `Computer Systems Analyst`). A data directory's own
+  `job_titles.txt`, one title per line, replaces the list.
+- **Seeds:** titles come from a random stream of their own, so **every seed's
+  people are the same as 0.8.0's**, each with a job title added. The golden
+  hash of seed 42's first 1,000 people is unchanged.
+- **Building a `Person` by hand:** the nine-argument constructor takes the
+  title. The eight-argument one still compiles and gives an empty title.
+  `Person` no longer `equals` a 0.8.0 one, since it has a title.
+- **CLI:** `pipe` adds a `job` column last (16 columns), `json` adds
+  `jobTitle` before `employer`, and `text` says `works as Microbiologist at
+  Huhtamäki [faux]` where it said `works at Huhtamäki [faux]`.
+
 ## 0.8.0 (2026-12-06)
 
 - **`CompanyGenerator.all()`:** every company once, US companies first, in

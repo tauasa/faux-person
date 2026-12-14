@@ -18,6 +18,7 @@ import java.util.Objects;
  * @param phone       phone number; a generated one is in the fictional 555-0100 to 555-0199 range
  * @param address     postal address
  * @param employer    employer
+ * @param jobTitle    job title at the employer, such as {@code "Software Engineer"}; may be empty
  */
 public record Person(
         Name name,
@@ -27,7 +28,8 @@ public record Person(
         String email,
         String phone,
         Address address,
-        Company employer) {
+        Company employer,
+        String jobTitle) {
 
     /**
      * Rejects {@code null} fields.
@@ -40,6 +42,7 @@ public record Person(
      * @param phone       phone number; a generated one is in the fictional 555-0100 to 555-0199 range
      * @param address     postal address
      * @param employer    employer
+     * @param jobTitle    job title at the employer; may be empty
      * @throws NullPointerException if any field is {@code null}
      */
     public Person {
@@ -51,6 +54,26 @@ public record Person(
         Objects.requireNonNull(phone, "phone");
         Objects.requireNonNull(address, "address");
         Objects.requireNonNull(employer, "employer");
+        Objects.requireNonNull(jobTitle, "jobTitle");
+    }
+
+    /**
+     * A person with no job title: {@link #jobTitle()} is empty. Builds a
+     * {@code Person} the way it was built before 0.9.0.
+     *
+     * @param name        first name and surname
+     * @param gender      gender
+     * @param region      region the names were drawn from
+     * @param dateOfBirth date of birth
+     * @param email       email address
+     * @param phone       phone number
+     * @param address     postal address
+     * @param employer    employer
+     * @throws NullPointerException if any field is {@code null}
+     */
+    public Person(Name name, Gender gender, Region region, LocalDate dateOfBirth, String email, String phone,
+                  Address address, Company employer) {
+        this(name, gender, region, dateOfBirth, email, phone, address, employer, "");
     }
 
     /**

@@ -19,6 +19,7 @@ Dated rulings by the project owner. Change one only by writing a new dated line.
 
 | Date | Decision |
 |---|---|
+| 2026-12-14 | For 0.9.0: **`Person` gains `jobTitle`**, its last component, drawn uniformly from `job_titles.txt`, 393 common titles written by hand for faux-person. Titles come from **a stream of their own**, `SplittableRandom(seed ^ JOB_STREAM)`, not the one every other field draws from, so **every seed's people are 0.8.0's, each with a job title**, and `split()` splits both streams. The title doesn't depend on the region, the employer or the age. The eight-argument constructor stays, with an empty job title, so code that builds a `Person` by hand still compiles. The person CLI adds a `job` pipe column last, a `jobTitle` JSON field before `employer`, and `text` says `works as <title> at <employer>` |
 | 2026-12-05 | For 0.7.0: **4,000 US companies**, up from 1,500. After revenue and listed companies run out, they come from US businesses ranked by employees, then by how many Wikipedia language editions have an article on them. A US company whose marked domain's first label another company already has, in either file, is left out, as the international build already did. Every US business over $2.4B in Wikidata revenue, about the Fortune 1000's smallest, is included where it has a website and a US headquarters: the Fortune list itself is Fortune's, so it isn't the source. `WESTERN` people draw from every company, so about half of them now work, and live, in the US, where it was about a quarter; `CompanyGenerator` the same. So **every seed's employers, emails and, for some, addresses change**; names, dates of birth and phones don't |
 | 2026-11-28 | For 0.5.0: **a person lives in their employer's country**, both ways: a US employer, a US address; a French employer, a French one. **`Company` holds an `Address`** in place of `city`, `state` and `country`: `Company(name, address, domain)`, the address holding the headquarters' city, state (US only) and country, with street and postal code empty, since the data has neither. The old `city()`, `state()` and `country()` and the four-argument constructor are **removed, not deprecated**. Addresses abroad come from **Wikidata streets (CC0) placed with GeoNames (CC BY 4.0)**: a country with fewer than 20 usable streets gets city lines with an empty street. OpenStreetMap was ruled out: its ODbL is share-alike. Every address takes two draws, used or not, so **each seed's people are the same as 0.4.0's but for the addresses of those with an employer outside the US** |
 | 2026-11-26 | For 0.4.0: **international companies**. `intl_companies_domains.txt` adds 4,000 companies from 170 countries beside the 1,500 US ones, and **`Company` gains `country`** (ISO 3166-1 alpha-2, the headquarters' country), with `state` empty outside the US; `new Company(name, city, state, domain)` still builds a US one. **A person's employer comes from their region's countries** (a Japanese person works for a Japanese company), drawn uniformly as before, one draw. A region with fewer than 20 companies of its own looks to nearby countries (`DataSet.NEARBY`): Palestine to the Arab Middle East, Central Africa to all of Africa. `WESTERN`, and any region still short, draw from every company. So **every seed's employers and emails change**; nothing else does. `CompanyGenerator` draws from every company. A marked domain keeps the domain's first label (`sony.co.jp` → `sony.example`), which leaves every US one as it was; the bundled files keep first labels distinct. The company CLI adds a `country` pipe column after `domain` and a JSON field, a person's JSON employer adds `country`, and `text` shows a non-US company's country where a US one's state goes. An empty `intl_companies_domains.txt` in a data directory leaves the international companies out. Addresses stay in the US |
@@ -83,7 +84,9 @@ package-private in `org.tauasa.faux` and isn't part of the API.
 ```java
 public record Person(Name name, Gender gender, Region region,
                      LocalDate dateOfBirth, String email, String phone,
-                     Address address, Company employer) {
+                     Address address, Company employer, String jobTitle) {
+    public Person(Name name, Gender gender, Region region, LocalDate dateOfBirth, String email,
+                  String phone, Address address, Company employer);   // jobTitle ""
     public int ageOn(LocalDate date);   // completed years; date before birth -> IllegalArgumentException
     public String firstName();          // name().firstName()
     public String lastName();           // name().lastName()
@@ -146,6 +149,12 @@ every seed produces (see *Versioning*).
 | 8 | `phone` | `(AAA) 555-01NN`: AAA is 200–999 but not N11, NN is 00–99 |
 | 9 | `address` | In the employer's country (step 6). In the US: a uniform line from `us_street_names_city_state_zip.txt`, then a house number 1–9999. Elsewhere: a uniform line of that country's from `intl_streets.txt`, then a house number 1–199, written before the street in countries that do so (`PersonGenerator.NUMBER_FIRST`: France, Britain, Ireland, Canada, Australia and others) and after it elsewhere. A city line, with an empty street, gives an address with no street and no number. A country with no lines gives the employer's headquarters city. State is empty outside the US. Every case takes the same two draws, used or not, so where a person lives never changes the people after them |
 
+The job title isn't in the table: it comes from a second `SplittableRandom`,
+seeded with `seed ^ JOB_STREAM`, one `nextInt` per person, uniform over
+`job_titles.txt`. Nothing else draws from that stream, so a job title never
+changes any other field, and changing the job-title file changes only job
+titles. `split()` splits both streams.
+
 Every file is read from the builder's `dataDirectory` when it holds a file of
 that name, and from the bundled data otherwise.
 
@@ -187,7 +196,7 @@ a `#` header naming its fields, source and build date, for example
 `# name|gender|weight; gender is F, M or U (either); weight is how many people
 on Wikidata (CC0) carry the name; built 2026-11-20`. A missing or empty file,
 or a line with too few fields, fails at first use with `IllegalStateException`
-naming the file and line. The jar holds exactly the 51 files the generator
+naming the file and line. The jar holds exactly the 53 files the generator
 reads; one more is in `tools/data/extra/`, marked *(extra)* below. [`tools/data/`](tools/data/) holds the scripts that built
 them, and `NOTICE` gives sources and licenses.
 
@@ -263,6 +272,7 @@ The African and European lists keep their diacritics (Félix, João, Härkönen)
 | `us_cities_states_zip.txt` *(extra)* | 1,250 | `city\|state\|zip` | GeoNames (CC BY 4.0): 25 per state, the 10 largest plus 15 at random |
 | `us_street_names_city_state_zip.txt` | 1,500 | `street\|city\|state\|zip` | Census TIGER/Line 2024 address features (public domain): 30 per state from its largest city's county |
 | `intl_streets.txt` | 7,374 | `country\|street\|city\|postal` | Wikidata streets, avenues and boulevards (CC0) with coordinates, outside the US, for every country in `intl_companies_domains.txt`: up to 50 per country, shuffled with a fixed seed. Named in the country's own language where it's written in Latin letters (`tools/data/build_streets_intl.py`'s `OWN`), else `mul`, then English. City: the nearest GeoNames place of 15,000+ people within 15 km, else the nearest within 25 km. Postal code: the nearest GeoNames postal code within 10 km, less French CEDEX codes, else empty. 64 countries have streets; the other 106 have up to 50 of their largest places with an empty street |
+| `job_titles.txt` | 393 | `title` | Written by hand for faux-person (2026-12-14): common job titles across many fields, one per line, sorted. Drawn uniformly. No two differ only in case |
 
 How names were chosen: each country's names are ranked by how many people of
 that citizenship carry them on Wikidata, and countries take turns, rank by
@@ -311,9 +321,10 @@ output. The jar's `Main-Class` is `org.tauasa.faux.cli.FauxPersonCli`.
 | `--real-companies` | off: employer names end in `[faux]`, emails are under `.example` |
 | `-h, --help` | |
 
-`pipe` prints a header and 15 columns: `native`, empty unless the name has a
-native form, then `country`, the address's. Outside the US `state` is empty.
-`json` gives the address and the employer's `address` as objects. `json` prints one array, with a `nativeName` object
+`pipe` prints a header and 16 columns: `native`, empty unless the name has a
+native form, then `country`, the address's, then `job`, the job title. Outside the US `state` is empty.
+`json` gives the address and the employer's `address` as objects, with
+`jobTitle` between them. `text` ends `works as <title> at <employer>`. `json` prints one array, with a `nativeName` object
 (`firstName`, `lastName`, `fullName`) after `lastName` only when there is
 one. `text` puts the native full name first in the brackets:
 `Yeong-min Kim (김영민, female, 19) <...>`. A bad argument
@@ -341,6 +352,7 @@ the bundled files' shape.
 | Same seed, same 1,000 people; different seeds differ; `seed()` replays | Generation stops being reproducible |
 | Ages at `ageRange(30,30)` and `(0,120)` with a fixed clock; 29 February | Date-of-birth bounds are off by one |
 | Email is `first.last[nn]@` the employer's domain; by default every employer is a company from the file with a `[faux]` name and a `.example` domain, and no two share one; with `realCompanies` it's the company as filed; the switch changes nothing else, `split()` keeps it | Email and employer drift apart, a default email could deliver, or the switch changes who is generated |
+| Job titles come from `job_titles.txt`, 300+ distinct in 2,000 people; one title in a data directory changes every person's title and nothing else; the file has 300+ titles, none twice; the eight-argument constructor gives an empty title | Job titles disturb the other fields, so a seed's people change, or the list shrinks |
 | Phone matches `^\([2-9]\d{2}\) 555-01\d{2}$`, no N11 | A real-range number can come out |
 | Address is a bundled street line plus a 1–9999 house number in the US, and abroad one of the country's lines with a 1–199 house number, or its city line; per region, every person lives in their employer's country, with a state only in the US; with no streets abroad, the HQ city, and nothing else about anyone changes; every employer's country has address lines | Addresses are invented or mismatched, or a person lives in another country than their employer |
 | Per region: names come from that region's files and fit the gender; women get feminine surnames | Region or gender rules break |

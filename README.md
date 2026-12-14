@@ -3,7 +3,7 @@
 
 A Java library and command-line tool that generates random, realistic people
 for tests, demos and seed data. Each person has a name, gender, date of birth,
-email, phone, street address and employer, and the fields agree with each
+email, phone, street address, employer and job title, and the fields agree with each
 other: the email is built from the name and the employer, the person lives in
 the employer's country, a woman with
 a Russian surname gets the feminine form (Petrova, not Petrov), and the age
@@ -22,9 +22,9 @@ command line.
 
 ```text
 $ ./faux-person.sh -n 3 --seed 42 --today 2026-11-20
-Juha Karvonen (male, 63) <juha.karvonen@morganstanley.example> (319) 555-0128, 9694 W 6th Ave, Humboldt, SD 57035, works at Morgan Stanley [faux]
-Jose Barra (male, 36) <jose.barra48@fourwaybooks.example> (260) 555-0158, 8418 Golden Aster Ct, Noblesville, IN 46062, works at Four Way Books [faux]
-Jens Klausen (male, 73) <jens.klausen@catabasis.example> (959) 555-0112, 4859 Page St, Manchester, NH 03109, works at Catabasis Pharmaceuticals [faux]
+Juha Karvonen (male, 63) <juha.karvonen@huhtamaki.example> (319) 555-0128, Happotie 136, 53920 Lappeenranta, FI, works as Microbiologist at Huhtamäki [faux]
+Jose Barra (male, 36) <jose.barra48@vwco.example> (260) 555-0158, Rua Portugal 14, Salvador, BR, works as Computer Systems Analyst at Volkswagen Trucks and Buses [faux]
+Jens Klausen (male, 73) <jens.klausen@norwegianreward.example> (959) 555-0112, Steinborgveien 61, 1295 Oslo, NO, works as Marine Biologist at Norwegian Reward [faux]
 ```
 
 > **Emails and phone numbers can't reach anyone.** Employers are real
@@ -52,6 +52,7 @@ classDiagram
         String phone
         Address address
         Company employer
+        String jobTitle
         int ageOn(LocalDate date)
     }
     class Name {
@@ -110,7 +111,7 @@ Persian. All seven types are in `org.tauasa.faux.model`. `Person`, `Name`,
 
 | Type | What it holds |
 |---|---|
-| `Person` | Name, gender, the region the names came from, date of birth, email, phone, address and employer. There's no age field, because a stored age goes stale: call `ageOn(date)`. `firstName()` and `lastName()` are shortcuts for `name().firstName()` and `name().lastName()` |
+| `Person` | Name, gender, the region the names came from, date of birth, email, phone, address, employer and, from 0.9.0, job title (`Microbiologist`). There's no age field, because a stored age goes stale: call `ageOn(date)`. `firstName()` and `lastName()` are shortcuts for `name().firstName()` and `name().lastName()` |
 | `Name` | A first name and a surname from one region, in Latin letters, the surname in the form that fits the gender (`Anna Petrova`). `fullName()` gives `"Anna Petrova"`. `nativeName()` gives the name in its own script where the region's data has one, and is empty otherwise. New in 0.3.0 for `ROK` (Hangul); 0.4.0 adds `JPN` (kanji, or kana where Wikidata has none), `RUS` (Cyrillic), `GRC` (Greek), `HEB` (Hebrew), `PSE` and `NAF` (Arabic) and `IRN` (Persian), for the names Wikidata spells in that script |
 | `NativeName` | New in 0.3.0. The name in its own script: first name, surname, and the full name as that language writes it. For `Yeong-min Kim` it's `영민`, `김` and `김영민`, surname first with no space, as Japanese is too; for `Anna Petrova`, `Анна`, `Петрова` and `Анна Петрова` |
 | `Address` | Street with house number, city, state, postal code and country (ISO code). In the US: `2304 Eileen Ave`, a two-letter state and a five-digit ZIP. Elsewhere, from 0.5.0: a real street with a house number, before or after the name as the country writes it (`12 rue de Rivoli`, `Hauptstraße 12`), the state empty, and the postal code where GeoNames has one near the street, else empty. In countries where Wikidata has too few streets, the address is a city and postal code with an empty street |
@@ -254,8 +255,8 @@ PersonGenerator gen = PersonGenerator.builder()
 
 The names are `<region>_first_names.txt` and `<region>_surnames.txt` for each
 region in lowercase (`western`, `rok`, …), plus `us_companies_domains.txt`,
-`intl_companies_domains.txt`, `us_street_names_city_state_zip.txt` and
-`intl_streets.txt`. An empty `intl_companies_domains.txt` leaves the
+`intl_companies_domains.txt`, `us_street_names_city_state_zip.txt`,
+`intl_streets.txt` and, from 0.9.0, `job_titles.txt`, one title per line. An empty `intl_companies_domains.txt` leaves the
 international companies out, and an empty `intl_streets.txt` puts each person
 abroad in their employer's headquarters city. Each file uses the format its bundled
 copy names in its first line, such as `# name|gender|weight`. Weights are
@@ -322,16 +323,17 @@ mvn package
 java -jar target/faux-person-0.8.1-SNAPSHOT.jar -n 5 -f json
 ```
 
-`pipe` prints a header row and then 14 `|`-separated columns. The last,
-`native`, is the name in its own script, and it's empty for regions without
+`pipe` prints a header row and then 16 `|`-separated columns. `native` is
+the name in its own script, and it's empty for regions without
 one and for names Wikidata doesn't spell in it. It's new in 0.3.0: 0.2.0 prints
-13 columns. The last, `country`, is new in 0.5.0, now that people live outside
-the US; outside it, `state` is empty. This example came from `--seed 42 --today 2026-11-20`, and the JSON
+13 columns. `country` is new in 0.5.0, now that people live outside
+the US; outside it, `state` is empty. The last, `job`, the job title, is new
+in 0.9.0. This example came from `--seed 42 --today 2026-11-20`, and the JSON
 one below from the same plus `-r asia`:
 
 ```text
-first|last|gender|region|dob|age|email|phone|street|city|state|zip|employer|native|country
-Juha|Karvonen|MALE|FIN|1963-08-07|63|juha.karvonen@huhtamaki.example|(319) 555-0128|Happotie 136|Lappeenranta||53920|Huhtamäki [faux]||FI
+first|last|gender|region|dob|age|email|phone|street|city|state|zip|employer|native|country|job
+Juha|Karvonen|MALE|FIN|1963-08-07|63|juha.karvonen@huhtamaki.example|(319) 555-0128|Happotie 136|Lappeenranta||53920|Huhtamäki [faux]||FI|Microbiologist
 ```
 
 A South Korean shows the Hangul in every format: first in the brackets in
@@ -339,7 +341,7 @@ A South Korean shows the Hangul in every format: first in the brackets in
 `lastName` in `json`. The email stays in Latin letters. With `-r rok`:
 
 ```text
-Yeong-min Jeon (전영민, female, 19) <yeongmin.jeon56@bravesound.example> (319) 555-0128, 28546 Cheongju-si, KR, works at Brave Entertainment [faux]
+Yeong-min Jeon (전영민, female, 19) <yeongmin.jeon56@bravesound.example> (319) 555-0128, 28546 Cheongju-si, KR, works as Microbiologist at Brave Entertainment [faux]
 ```
 
 ```json
@@ -354,6 +356,7 @@ fit):
   {"firstName":"Maya","lastName":"Guo","gender":"FEMALE","region":"ASIA","dateOfBirth":"2007-02-06","age":19,
    "email":"maya.guo56@hannstar.example","phone":"(319) 555-0128",
    "address":{"street":"Danshui Old Street 136","city":"Danshui","state":"","postalCode":"","country":"TW"},
+   "jobTitle":"Microbiologist",
    "employer":{"name":"HannStar Display Corporation [faux]",
      "address":{"street":"","city":"Taipei","state":"","postalCode":"","country":"TW"},"domain":"hannstar.example"}}
 ]
@@ -405,7 +408,7 @@ own.
 
 ## Where the data comes from
 
-52 bundled files in `src/main/resources/org/tauasa/faux/data/`, all
+53 bundled files in `src/main/resources/org/tauasa/faux/data/`, all
 UTF-8 and NFC-normalized. Each file's first line names its fields, its source
 and the date it was built:
 
@@ -416,6 +419,7 @@ and the date it was built:
 | Companies outside the US with headquarters city, country and domain | 4,000 from 170 countries, at most 120 each | Wikidata: by how many Wikipedia language editions have an article on them, less what Wikidata types as universities, schools, central banks, sports clubs, hospitals, research institutes or public bodies, and names of other non-businesses. The country is the headquarters' |
 | US streets with city, state and ZIP | 1,500, 30 per state | US Census TIGER/Line 2024 (public domain), with each ZIP's city and state from GeoNames |
 | Streets outside the US with city and postal code, for every country an employer is in | 7,374: up to 50 streets in each of 64 countries, and up to 50 cities, with an empty street, in each of the other 106 | Wikidata streets (CC0) with coordinates, named in the country's own language where it's written in Latin letters, else in English; city and postal code from GeoNames (CC BY 4.0), the nearest to the street. 82% of the international companies are in a country with streets; South Korea, Indonesia, South Africa, Malaysia, the UAE and Vietnam are among those with cities only |
+| Job titles | 393 | Written by hand for faux-person: common titles across many fields, from `Accountant` to `Zoologist`. Drawn uniformly |
 
 One more file is in [`tools/data/extra/`](tools/data/extra/), outside the
 jar, until the generator reads it: 1,250 US cities with state and ZIP (25 per
@@ -443,7 +447,7 @@ faux-person can produce about **22.4 million distinct names**, and **around 5 ×
 - a phone number (792 area codes × 100, so 79,200)
 - an email suffix (none, or 0–99, so 101 options)
 
-Those alone give about 4.8 × 10¹⁸. The employer (8,000 companies: 4,000 in the US and 4,000 elsewhere) and the address (1,500 US street lines × house numbers 1–9999, or 7,374 international lines × 1–199) multiply it further. I didn't work out an exact figure, because the employer and the address depend on the region.
+Those alone give about 4.8 × 10¹⁸. The employer (8,000 companies: 4,000 in the US and 4,000 elsewhere) and the address (1,500 US street lines × house numbers 1–9999, or 7,374 international lines × 1–199) multiply it further, and so does the job title (393). I didn't work out an exact figure, because the employer and the address depend on the region.
 
 ## Build and test
 
@@ -453,7 +457,7 @@ mvn verify
 
 This compiles the code and runs the tests. The tests cover:
 
-- reproducibility, age bounds, emails, phones and addresses
+- reproducibility, age bounds, emails, phones, addresses and job titles
 - marked employers by default, and `realCompanies` changing only the employer and email
 - how region and gender pick names, including the 50/50 split for nonbinary
   people, and that names come up in proportion to their weights

@@ -49,6 +49,12 @@ class FauxPersonCliTest {
     }
 
     @Test
+    void textSaysWhatEachPersonWorksAsAndWhere() {
+        assertEquals(0, run("-n", "5", "-s", "8"));
+        out.lines().forEach(l -> assertTrue(l.matches(".*, works as [^,]+ at .+"), l));
+    }
+
+    @Test
     void sameSeedPrintsTheSameOutput() {
         run("-n", "5", "-s", "99", "-f", "pipe");
         String first = out;
@@ -89,12 +95,13 @@ class FauxPersonCliTest {
     }
 
     @Test
-    void pipeFormatHasAHeaderAndFifteenColumns() {
+    void pipeFormatHasAHeaderAndSixteenColumns() {
         assertEquals(0, run("-n", "3", "-s", "2", "--format", "pipe"));
         var lines = out.lines().toList();
         assertEquals(4, lines.size());
-        assertTrue(lines.get(0).endsWith("|employer|native|country"), lines.get(0));
-        lines.forEach(l -> assertEquals(15, l.split("\\|", -1).length, l));
+        assertTrue(lines.get(0).endsWith("|employer|native|country|job"), lines.get(0));
+        lines.forEach(l -> assertEquals(16, l.split("\\|", -1).length, l));
+        lines.stream().skip(1).forEach(l -> assertTrue(!l.endsWith("|"), "no job title: " + l));
     }
 
     /** A South Korean's Hangul name leads the text brackets, fills the native pipe column and is a JSON object. */
@@ -103,13 +110,13 @@ class FauxPersonCliTest {
         assertEquals(0, run("-n", "3", "-s", "2", "-r", "rok", "--today", "2026-11-20"));
         out.lines().forEach(l -> assertTrue(l.matches("[A-Za-z' -]+ \\([\\uAC00-\\uD7A3]{2,6}, \\w+, \\d+\\) <.*"), l));
         assertEquals(0, run("-n", "3", "-s", "2", "-r", "rok", "-f", "pipe"));
-        out.lines().skip(1).forEach(l -> assertTrue(l.matches(".*\\|[\\uAC00-\\uD7A3]{2,6}\\|KR"), l));
+        out.lines().skip(1).forEach(l -> assertTrue(l.matches(".*\\|[\\uAC00-\\uD7A3]{2,6}\\|KR\\|[^|]+"), l));
         assertEquals(0, run("-n", "3", "-s", "2", "-r", "rok", "-f", "json"));
         assertEquals(3, out.split("\"nativeName\":\\{\"firstName\":\"[^\"]+\",\"lastName\":\"[^\"]+\",\"fullName\":\"").length - 1, out);
         assertEquals(0, run("-n", "3", "-s", "2", "-r", "gbr", "-f", "json"));
         assertTrue(!out.contains("nativeName"), out);
         assertEquals(0, run("-n", "3", "-s", "2", "-r", "gbr", "-f", "pipe"));
-        out.lines().skip(1).forEach(l -> assertTrue(l.matches(".*\\|\\|[A-Z]{2}"), l));
+        out.lines().skip(1).forEach(l -> assertTrue(l.matches(".*\\|\\|[A-Z]{2}\\|[^|]+"), l));
     }
 
     /**
@@ -143,6 +150,7 @@ class FauxPersonCliTest {
         // One record per line; a native name's object has its own firstName key.
         assertEquals(2, t.lines().filter(l -> l.startsWith("  {\"firstName\"")).count(), t);
         assertTrue(t.contains("\"region\":\"RUS\""), t);
+        assertEquals(2, t.split("\"jobTitle\":\"[^\"]+\",\"employer\"").length - 1, t);
     }
 
     @Test

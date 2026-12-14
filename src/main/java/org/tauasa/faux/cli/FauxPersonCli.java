@@ -108,7 +108,7 @@ public final class FauxPersonCli {
             err.println("seed: " + gen.seed());
             LocalDate on = today;
             CliSupport.print(out, format,
-                    "first|last|gender|region|dob|age|email|phone|street|city|state|zip|employer|native|country",
+                    "first|last|gender|region|dob|age|email|phone|street|city|state|zip|employer|native|country|job",
                     count, gen::next, p -> text(p, on), p -> pipe(p, on), p -> json(p, on));
             return 0;
         } catch (IllegalArgumentException e) {
@@ -134,10 +134,10 @@ public final class FauxPersonCli {
     static String text(Person p, LocalDate today) {
         var a = p.address();
         String nat = CliSupport.nativeFull(p.name());
-        return String.format(Locale.ROOT, "%s %s (%s%s, %d) <%s> %s, %s, works at %s",
+        return String.format(Locale.ROOT, "%s %s (%s%s, %d) <%s> %s, %s, works as %s at %s",
                 p.firstName(), p.lastName(), nat.isEmpty() ? "" : nat + ", ",
                 p.gender().name().toLowerCase(Locale.ROOT), p.ageOn(today),
-                p.email(), p.phone(), CliSupport.addressText(a), p.employer().name());
+                p.email(), p.phone(), CliSupport.addressText(a), p.jobTitle(), p.employer().name());
     }
 
     static String pipe(Person p, LocalDate today) {
@@ -145,7 +145,7 @@ public final class FauxPersonCli {
         return String.join("|", p.firstName(), p.lastName(), p.gender().name(), p.region().name(),
                 p.dateOfBirth().toString(), Integer.toString(p.ageOn(today)), p.email(), p.phone(),
                 a.street(), a.city(), a.state(), a.postalCode(), p.employer().name(), CliSupport.nativeFull(p.name()),
-                a.country());
+                a.country(), p.jobTitle());
     }
 
     static String json(Person p, LocalDate today) {
@@ -157,6 +157,7 @@ public final class FauxPersonCli {
                 + "," + field("dateOfBirth", p.dateOfBirth().toString()) + ",\"age\":" + p.ageOn(today)
                 + "," + field("email", p.email()) + "," + field("phone", p.phone())
                 + "," + CliSupport.addressJson(a)
+                + "," + field("jobTitle", p.jobTitle())
                 + ",\"employer\":{" + field("name", e.name()) + "," + CliSupport.addressJson(e.address())
                 + "," + field("domain", e.domain()) + "}}";
     }

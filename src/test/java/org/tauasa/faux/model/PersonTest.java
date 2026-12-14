@@ -18,7 +18,17 @@ class PersonTest {
 
     private static Person bornOn(LocalDate dob) {
         return new Person(new Name("Ada", "Lovelace"), Gender.FEMALE, Region.WESTERN, dob,
-                "ada.lovelace@costco.com", "(217) 555-0142", ADDRESS, COMPANY);
+                "ada.lovelace@costco.com", "(217) 555-0142", ADDRESS, COMPANY, "Mathematician");
+    }
+
+    /** The constructor from before 0.9.0 still builds a person, with an empty job title. */
+    @Test
+    void theEightFieldConstructorLeavesTheJobTitleEmpty() {
+        Person p = bornOn(LocalDate.of(1990, 6, 15));
+        Person old = new Person(p.name(), p.gender(), p.region(), p.dateOfBirth(), p.email(), p.phone(),
+                p.address(), p.employer());
+        assertEquals("", old.jobTitle());
+        assertEquals("Mathematician", p.jobTitle());
     }
 
     @Test
@@ -58,6 +68,16 @@ class PersonTest {
     /** Each case nulls one field, so removing any single null check fails a case. */
     static Stream<Function<Object[], Object>> eachNullField() {
         Stream.Builder<Function<Object[], Object>> b = Stream.builder();
+        for (int i = 0; i < 9; i++) {
+            int at = i;
+            b.add(args -> {
+                Object[] a = args.clone();
+                a[at] = null;
+                return new Person((Name) a[0], (Gender) a[1], (Region) a[2],
+                        (LocalDate) a[3], (String) a[4], (String) a[5], (Address) a[6], (Company) a[7],
+                        (String) a[8]);
+            });
+        }
         for (int i = 0; i < 8; i++) {
             int at = i;
             b.add(args -> {
@@ -107,7 +127,7 @@ class PersonTest {
     @MethodSource("eachNullField")
     void recordsRejectEveryNullField(Function<Object[], Object> build) {
         Object[] valid = {new Name("Ada", "Lovelace"), Gender.FEMALE, Region.WESTERN, LocalDate.of(1990, 1, 1),
-                "a.l@costco.com", "(217) 555-0142", ADDRESS, COMPANY};
+                "a.l@costco.com", "(217) 555-0142", ADDRESS, COMPANY, "Mathematician"};
         assertThrows(NullPointerException.class, () -> build.apply(valid));
     }
 }
