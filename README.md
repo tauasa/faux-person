@@ -1,6 +1,8 @@
 
 # faux-person
 
+[![Maven Central](https://img.shields.io/maven-central/v/org.tauasa/faux-person)](https://central.sonatype.com/artifact/org.tauasa/faux-person)
+
 A Java library and command-line tool that generates random, realistic people
 for tests, demos and seed data. Each person has a name, gender, date of birth,
 email, phone, street address, employer and job title, and the fields agree with each
