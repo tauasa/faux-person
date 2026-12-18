@@ -8,7 +8,7 @@ companies on their own.
 |---|---|
 | Coordinates | `org.tauasa:faux-person:0.10.0` |
 | Packages | `org.tauasa.faux` (the generator), `.model` (the records), `.cli` (the tool) |
-| Java | 17 (`maven.compiler.release=17`) |
+| Java | 21 (`maven.compiler.release=21`) |
 | Build | Maven |
 | Runtime dependencies | None. JUnit 5 is test-scope only, and the enforcer plugin bans the rest |
 | Status | Draft, 2026-11-19 |
@@ -55,7 +55,7 @@ Dated rulings by the project owner. Change one only by writing a new dated line.
    the name and employer, the age matches the date of birth, the first name
    and surname form match the gender, and both names come from one region.
 2. **Reproducible.** The same seed and settings always give the same people,
-   on any JDK 17+, for a given release of the bundled data.
+   on any JDK 21+, for a given release of the bundled data.
 3. **Phone numbers are never real.** Every number is in NANP's 555-0100 to
    555-0199 range, set aside for fiction. **By default emails are never
    deliverable**: they're under the reserved `.example` domain, and employer
@@ -135,7 +135,7 @@ and the weights are non-negative with a positive sum.
 ### How each field is made
 
 One `SplittableRandom` per generator, seeded from the builder. Its algorithm is
-fixed by the JDK, so a seed means the same draws on any JDK 17+. The draws come
+fixed by the JDK, so a seed means the same draws on any JDK 21+. The draws come
 in this order. Changing the order, a range or a bundled file changes what
 every seed produces (see *Versioning*).
 
@@ -412,7 +412,7 @@ the bundled files' shape.
 
 - GitHub `tauasa/faux-person`, public. `main` isn't protected.
 - `.githooks/pre-commit` from Sanvio Factory, with `core.hooksPath` set in each clone.
-- GitHub Actions runs `mvn -B verify` on JDK 17 for pull requests and pushes to `main`.
+- GitHub Actions runs `mvn -B verify` on JDK 21 for pull requests and pushes to `main`.
 - `LICENSE`: MIT (decided 2026-11-20). `LICENSE` and `NOTICE` ship in the jar under `META-INF/`.
 - Maven Central: `mvn -Prelease deploy` signs and uploads, and stops before publishing. [RELEASING.md](RELEASING.md) has the steps.
 
