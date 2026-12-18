@@ -5,6 +5,22 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## 0.10.0 (unreleased)
+
+- **Venues:** `VenueGenerator` and the `Venue` record give event venues, the
+  way `CompanyGenerator` gives companies: 18,073 convention centers, event
+  venues, halls, arenas, concert halls, cultural centers, music venues and
+  theatres in the Americas, Europe and Asia, from Wikidata, each with its
+  kind, address, coordinates, website, capacity and a short description.
+  Marked by default (`Madison Square Garden [faux]`, `https://msg.example`);
+  `realVenues(true)` gives them as they are. `all()` lists every one.
+- **New data file:** `venues.txt` (2.4 MB), built by
+  `tools/data/build_venues.py`. A data directory's own `venues.txt` replaces
+  it. The jar grows from about 570 KB to 1.5 MB.
+- **Seeds:** venues draw from a generator of their own and `PersonGenerator`
+  never draws one, so **every seed's people, names and companies are the
+  same as 0.9.0's**.
+
 ## 0.9.0 (2026-12-14)
 
 - **Job titles:** `Person` gains `jobTitle`, its last component, drawn

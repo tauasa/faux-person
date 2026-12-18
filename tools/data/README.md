@@ -88,5 +88,20 @@ python3 -I tools/data/build_streets_intl.py $D/wd/streets_intl.csv $D/geonames/c
   $D/geonames/postal/allCountries.txt $OUT/intl_companies_domains.txt $OUT 50 20
 ```
 
+Venues come from the Wikidata Query Service and the Wikidata API rather than
+QLever, since the details need one request per 50 items. `fetch` picks up
+where it left off, so run it again after a rate-limit failure:
+
+```bash
+# 6. Venues in the Americas, Europe and Asia (Wikidata, placed with GeoNames).
+curl -sSfL -o $D/geonames/countryInfo.txt https://download.geonames.org/export/dump/countryInfo.txt
+curl -sSfL -o $D/geonames/admin1CodesASCII.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt
+python3 -I tools/data/build_venues.py ids    $D/venues
+python3 -I tools/data/build_venues.py fetch  $D/venues
+python3 -I tools/data/build_venues.py labels $D/venues
+python3 -I tools/data/build_venues.py build  $D/venues $D/geonames/cities/cities1000.txt \
+  $D/geonames/countryInfo.txt $D/geonames/admin1CodesASCII.txt $OUT 20000
+```
+
 Then run `mvn verify`: `DataSetTest` checks every file still has the sizes and
 shapes the library relies on.

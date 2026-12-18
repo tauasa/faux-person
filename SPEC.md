@@ -98,6 +98,8 @@ public record Name(String firstName, String lastName, Optional<NativeName> nativ
 public record NativeName(String firstName, String lastName, String fullName) {}   // 영민, 김, 김영민
 public record Address(String street, String city, String state, String postalCode, String country) {}
 public record Company(String name, Address address, String domain) {}   // address: HQ city, state, country
+public record Venue(String name, String kind, String description, Address address,
+                    double latitude, double longitude, String website, int capacity) {}   // 0.10.0
 public enum Gender { FEMALE, MALE, NONBINARY }
 public enum Region { WESTERN, ASIA, RUS, ROK, MEX, IRN, HEB, PSE, JPN, PHL, VNM, THA,
                      NAF, CAF, SAF, BRA, GBR, FRA, ESP, PRT, GRC, NOR, SWE, FIN }
@@ -182,6 +184,31 @@ seed's first name is its first person's name. A name is drawn for a gender,
 but `Name` doesn't hold it. `NameGenerator.build()` rejects the same gender
 weights as `PersonGenerator`.
 
+### Venues
+
+```java
+VenueGenerator venues = VenueGenerator.builder()
+    .seed(42L).realVenues(false).dataDirectory(null).build();
+Venue v = venues.next();
+```
+
+From 0.10.0. The same methods as `CompanyGenerator`: `seed()`, `next()`,
+`next(int)`, `stream()`, `split()`, `all()` and
+`VenueGenerator.generateListOfRandomVenues(n)`. Each `next()` is one uniform
+draw from `venues.txt`, from the generator's own `SplittableRandom(seed)`.
+`PersonGenerator` never draws a venue, so venues change no seed's people,
+names or companies. `all()` gives every venue in the file's order and draws
+nothing. Marked by default: the name gains `" [faux]"`, and a website becomes
+`https://<label>.example`, where the label is the first of its host's labels
+after any `www.` (`https://www.msg.com/madison-square-garden/` becomes
+`https://msg.example`, an IDN host in Unicode); an empty website stays empty.
+`realVenues(true)` gives the venue as the file has it. `Venue`'s constructor
+rejects `null` text fields, a latitude outside -90 to 90, a longitude outside
+-180 to 180 and a negative capacity. `venues.txt` is read the first time a
+`VenueGenerator` is built, not with the other files, so the other generators
+don't pay for it, and a bad line in a data directory's copy fails that
+`build()`.
+
 ### Concurrency
 
 A generator isn't thread-safe. `split()` returns one with the same settings and
@@ -196,7 +223,7 @@ a `#` header naming its fields, source and build date, for example
 `# name|gender|weight; gender is F, M or U (either); weight is how many people
 on Wikidata (CC0) carry the name; built 2026-11-20`. A missing or empty file,
 or a line with too few fields, fails at first use with `IllegalStateException`
-naming the file and line. The jar holds exactly the 53 files the generator
+naming the file and line. The jar holds exactly the 54 files the generator
 reads; one more is in `tools/data/extra/`, marked *(extra)* below. [`tools/data/`](tools/data/) holds the scripts that built
 them, and `NOTICE` gives sources and licenses.
 
@@ -272,6 +299,7 @@ The African and European lists keep their diacritics (Félix, João, Härkönen)
 | `us_cities_states_zip.txt` *(extra)* | 1,250 | `city\|state\|zip` | GeoNames (CC BY 4.0): 25 per state, the 10 largest plus 15 at random |
 | `us_street_names_city_state_zip.txt` | 1,500 | `street\|city\|state\|zip` | Census TIGER/Line 2024 address features (public domain): 30 per state from its largest city's county |
 | `intl_streets.txt` | 7,374 | `country\|street\|city\|postal` | Wikidata streets, avenues and boulevards (CC0) with coordinates, outside the US, for every country in `intl_companies_domains.txt`: up to 50 per country, shuffled with a fixed seed. Named in the country's own language where it's written in Latin letters (`tools/data/build_streets_intl.py`'s `OWN`), else `mul`, then English. City: the nearest GeoNames place of 15,000+ people within 15 km, else the nearest within 25 km. Postal code: the nearest GeoNames postal code within 10 km, less French CEDEX codes, else empty. 64 countries have streets; the other 106 have up to 50 of their largest places with an empty street |
+| `venues.txt` | 18,073 | `name\|kind\|street\|city\|state\|postalCode\|country\|latitude\|longitude\|website\|capacity\|description` | Wikidata (CC0), from 0.10.0 (`tools/data/build_venues.py`): items that are instances (P31) of a venue class and have coordinates and exactly one current country (P17), in Europe, Asia, North America or South America by GeoNames (not XK). Left out: items Wikidata marks dissolved or closed, or whose English description calls them former, demolished, defunct, destroyed, burned, closed, proposed, planned, under construction, unbuilt or ruins. Kinds, in the order kept: convention center, event venue, multi-purpose hall, venue and banquet hall; arena, indoor arena, performing arts center, concert hall, auditorium, cultural center and music venue; theatre. Stadium isn't one of the classes, though a stadium Wikidata also calls a venue or a hall is kept under that kind, and a museum or garden it calls an event venue is kept too. Within that order, by how many Wikipedia language editions have an article on the venue. Named in English (or `mul`); a venue in Asia without either keeps its label in one of its country's languages (281 do). Country: Wikidata's, or a territory GeoNames codes apart (HK in CN, PR in US) when the nearest place is there. City: a GeoNames place of 1,000+ people in that country near the coordinates: of those within 60 km, the one with the highest log10(population + 10) − 2·log10(km + 0.5), less city sections; state: the US two-letter code, empty elsewhere. Street: the first part of Wikidata's street address. Postal code, website, capacity and the English description as Wikidata has them, else empty (an empty capacity reads as 0). No phone numbers or email addresses. One line per name, city and country, the best-known kept. 9,893 in Europe, 5,227 in North America (3,800 in the US), 2,205 in Asia and 748 in South America, from 129 countries; the build prints these counts |
 | `job_titles.txt` | 393 | `title` | Written by hand for faux-person (2026-12-14): common job titles across many fields, one per line, sorted. Drawn uniformly. No two differ only in case |
 
 How names were chosen: each country's names are ranked by how many people of
@@ -285,6 +313,15 @@ Andrew without dropping Wang, Patel or Anna.
 
 ### Known limits of this data
 
+- **Venues are thin in Asia and sparse in detail.** Wikidata has far more
+  European and North American venues than Asian ones, so 2,205 of the 18,073
+  are in Asia. Fewer than half have a street (43%) or a website (48%), and
+  about one in six has a capacity or a postal code. The city comes from the
+  coordinates, so a venue in a suburb or near a city's edge can be given the
+  bigger city or the next town, though never one in another country. The kind
+  is Wikidata's classification, so a few museums, gardens and stadiums are
+  listed as event venues or halls, and closed venues whose description
+  doesn't say so stay in.
 - **Not all of the Fortune 500.** Fortune's list is proprietary, so the
   company file ranks by revenue as Wikidata records it. Some members are
   missing: Chevron, TD Synnex, Ingram Micro and StoneX have no usable
