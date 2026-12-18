@@ -5,7 +5,7 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## 0.10.0 (unreleased)
+## 0.10.0 (2026-12-17)
 
 - **Venues:** `VenueGenerator` and the `Venue` record give event venues, the
   way `CompanyGenerator` gives companies: 18,073 convention centers, event
