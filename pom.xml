@@ -46,7 +46,7 @@
   </issueManagement>
 
   <properties>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- Fixed timestamps in the jars, so the same source builds byte-identical artifacts. -->
@@ -111,7 +111,7 @@
             <goals><goal>enforce</goal></goals>
             <configuration>
               <rules>
-                <requireJavaVersion><version>[17,)</version></requireJavaVersion>
+                <requireJavaVersion><version>[21,)</version></requireJavaVersion>
                 <requireMavenVersion><version>[3.6.3,)</version></requireMavenVersion>
                 <!-- Keeps the "zero runtime dependencies" promise honest. -->
                 <bannedDependencies>

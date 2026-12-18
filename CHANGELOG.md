@@ -5,6 +5,11 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
+## Unreleased
+
+- **Java 21:** the library is now built for Java 21 (`maven.compiler.release=21`)
+  and needs Java 21 or later to run. Projects still on Java 17 stay on 0.10.0.
+
 ## 0.10.0 (2026-12-17)
 
 - **Venues:** `VenueGenerator` and the `Venue` record give event venues, the
