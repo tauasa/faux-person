@@ -20,7 +20,9 @@ birth dates on another day. It has no runtime dependencies.
 
 Names and companies can also be generated on their own, with `NameGenerator`
 and `CompanyGenerator` in Java or `faux-name.sh` and `faux-company.sh` on the
-command line.
+command line. From 0.10.0, `VenueGenerator` gives event venues: 18,073
+convention centers, arenas, concert halls, theatres and the like in the
+Americas, Europe and Asia.
 
 ```text
 $ ./faux-person.sh -n 3 --seed 42 --today 2026-11-20
@@ -118,6 +120,7 @@ Persian. All seven types are in `org.tauasa.faux.model`. `Person`, `Name`,
 | `NativeName` | New in 0.3.0. The name in its own script: first name, surname, and the full name as that language writes it. For `Yeong-min Kim` it's `영민`, `김` and `김영민`, surname first with no space, as Japanese is too; for `Anna Petrova`, `Анна`, `Петрова` and `Анна Петрова` |
 | `Address` | Street with house number, city, state, postal code and country (ISO code). In the US: `2304 Eileen Ave`, a two-letter state and a five-digit ZIP. Elsewhere, from 0.5.0: a real street with a house number, before or after the name as the country writes it (`12 rue de Rivoli`, `Hauptstraße 12`), the state empty, and the postal code where GeoNames has one near the street, else empty. In countries where Wikidata has too few streets, the address is a city and postal code with an empty street |
 | `Company` | A company: name, headquarters `Address` and web domain, which the email uses. From 0.5.0 the address holds the headquarters' city, state (US companies only; empty elsewhere) and country, with the street and postal code empty: the data has neither. A person lives in their employer's country. 4,000 US companies (1,500 before 0.7.0) and, from 0.4.0, 4,000 from 170 other countries; a person works for one in their region's countries. Generated ones are real companies, marked by default (`Costco [faux]`, `costco.example`) |
+| `Venue` | New in 0.10.0. A place that holds events: name, kind (`convention center`, `arena`, `theatre` …), a short description, an `Address` (street where the data has one, city, state in the US, postal code where it has one, country), latitude and longitude, website and capacity (0 where the data doesn't say). Not part of a `Person`: `VenueGenerator` makes them. Generated ones are real venues, marked by default (`Madison Square Garden [faux]`, `https://msg.example`) |
 | `Gender` | `FEMALE`, `MALE` or `NONBINARY`. Women get women's and unisex first names and the feminine surname form, men get men's and unisex names and the masculine form. A nonbinary person gets a woman's or a man's first name at 50/50, and either surname form at 50/50 |
 | `Region` | Where the names come from, in 24 values. Three broad ones: `WESTERN` (the Americas, Europe, Australia, New Zealand), `ASIA` (East, South and Southeast Asia) and `RUS` (Russia and the former Soviet Union). Three African: `NAF`, `CAF`, `SAF` (North, Central and Southern Africa). The rest are countries, by ISO code: `ROK` (South Korea), `JPN`, `PHL`, `VNM`, `THA`, `MEX`, `BRA`, `IRN`, `PSE`, `GBR`, `FRA`, `ESP`, `PRT`, `GRC`, `NOR`, `SWE`, `FIN`. The odd one out is `HEB`, which holds Hebrew names, from Israeli citizens. From 0.6.0, `description()` gives a name to show a person, such as `South Korea` for `ROK` |
 
@@ -217,6 +220,34 @@ From 0.8.0, `companies.all()` gives every company once, US companies first
 and in the data's order, marked unless `realCompanies` is on. It draws
 nothing, so it doesn't change the companies a seed gives.
 
+### Venues
+
+From 0.10.0, `VenueGenerator` works like `CompanyGenerator`, for places that
+hold events:
+
+```java
+import org.tauasa.faux.VenueGenerator;
+import org.tauasa.faux.model.Venue;
+
+VenueGenerator venues = VenueGenerator.builder()
+        .seed(42)                    // optional
+        .realVenues(false)           // optional: true for real names and websites
+        .build();
+Venue v = venues.next();             // e.g. Avicii Arena [faux], multi-purpose hall, Stockholm, SE
+List<Venue> all = venues.all();      // every venue once, purpose-built venues first
+```
+
+Each venue is drawn uniformly, so one can repeat. By default its name ends in
+`[faux]` and its website is moved under `.example` (`https://www.msg.com/...`
+becomes `https://msg.example`), so a link can't reach the real venue. Venues
+whose site is on a shared host, such as a Facebook page, share a marked website.
+`realVenues(true)` gives it as it is. The data has no phone numbers or email
+addresses for venues. The street and coordinates are still the real venue's.
+`dataDirectory`, `split()`, `stream()` and
+`VenueGenerator.generateListOfRandomVenues(n)` work as they do for companies.
+Venues draw from a generator of their own, so they change no seed's people,
+names or companies.
+
 ### Quick lists
 
 For a list in one line, use a static method. It uses the defaults (ages 18 to
@@ -258,7 +289,8 @@ PersonGenerator gen = PersonGenerator.builder()
 The names are `<region>_first_names.txt` and `<region>_surnames.txt` for each
 region in lowercase (`western`, `rok`, …), plus `us_companies_domains.txt`,
 `intl_companies_domains.txt`, `us_street_names_city_state_zip.txt`,
-`intl_streets.txt` and, from 0.9.0, `job_titles.txt`, one title per line. An empty `intl_companies_domains.txt` leaves the
+`intl_streets.txt`, from 0.9.0, `job_titles.txt`, one title per line, and,
+from 0.10.0, `venues.txt`. An empty `intl_companies_domains.txt` leaves the
 international companies out, and an empty `intl_streets.txt` puts each person
 abroad in their employer's headquarters city. Each file uses the format its bundled
 copy names in its first line, such as `# name|gender|weight`. Weights are
@@ -322,7 +354,7 @@ directly:
 
 ```bash
 mvn package
-java -jar target/faux-person-0.9.1-SNAPSHOT.jar -n 5 -f json
+java -jar target/faux-person-0.10.0-SNAPSHOT.jar -n 5 -f json
 ```
 
 `pipe` prints a header row and then 16 `|`-separated columns. `native` is
@@ -401,8 +433,8 @@ Mediacom [faux], Kiryas Joel, NY (mediacomcable.example)
 one company with its city, state and domain, per line. Without the scripts, run their classes from the jar:
 
 ```bash
-java -cp target/faux-person-0.9.1-SNAPSHOT.jar org.tauasa.faux.cli.FauxNameCli -n 5
-java -cp target/faux-person-0.9.1-SNAPSHOT.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
+java -cp target/faux-person-0.10.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxNameCli -n 5
+java -cp target/faux-person-0.10.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
 ```
 
 The three scripts share their code in `faux-common.sh`, which isn't run on its
@@ -410,7 +442,7 @@ own.
 
 ## Where the data comes from
 
-53 bundled files in `src/main/resources/org/tauasa/faux/data/`, all
+54 bundled files in `src/main/resources/org/tauasa/faux/data/`, all
 UTF-8 and NFC-normalized. Each file's first line names its fields, its source
 and the date it was built:
 
@@ -421,6 +453,7 @@ and the date it was built:
 | Companies outside the US with headquarters city, country and domain | 4,000 from 170 countries, at most 120 each | Wikidata: by how many Wikipedia language editions have an article on them, less what Wikidata types as universities, schools, central banks, sports clubs, hospitals, research institutes or public bodies, and names of other non-businesses. The country is the headquarters' |
 | US streets with city, state and ZIP | 1,500, 30 per state | US Census TIGER/Line 2024 (public domain), with each ZIP's city and state from GeoNames |
 | Streets outside the US with city and postal code, for every country an employer is in | 7,374: up to 50 streets in each of 64 countries, and up to 50 cities, with an empty street, in each of the other 106 | Wikidata streets (CC0) with coordinates, named in the country's own language where it's written in Latin letters, else in English; city and postal code from GeoNames (CC BY 4.0), the nearest to the street. 82% of the international companies are in a country with streets; South Korea, Indonesia, South Africa, Malaysia, the UAE and Vietnam are among those with cities only |
+| Event venues in the Americas, Europe and Asia, with kind, address, coordinates, website, capacity and description | 18,073 from 129 countries: 9,893 in Europe, 5,227 in North America (3,800 in the US), 2,205 in Asia, 748 in South America | Wikidata (CC0): convention centers, event venues, multi-purpose halls, arenas, concert halls, performing arts centers, cultural centers, music venues and theatres, the purpose-built kinds first, each kind by how many Wikipedia language editions have an article on it. Left out: venues Wikidata marks dissolved or closed, or describes as former, demolished, proposed or under construction, and stadiums, unless Wikidata also calls one a venue or hall. The country is Wikidata's; the city is a nearby GeoNames (CC BY 4.0) place in it. Named in English, or for 281 in Asia with no English name, in their own language. About 43% have a street, 48% a website, 17% a capacity and 16% a postal code |
 | Job titles | 393 | Written by hand for faux-person: common titles across many fields, from `Accountant` to `Zoologist`. Drawn uniformly |
 
 One more file is in [`tools/data/extra/`](tools/data/extra/), outside the

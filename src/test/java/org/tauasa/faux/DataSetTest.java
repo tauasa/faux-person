@@ -326,4 +326,35 @@ class DataSetTest {
         assertEquals(DATA.companies.size(),
                 DATA.companies.stream().map(c -> CompanyGenerator.exampleDomain(c.domain())).distinct().count());
     }
+
+    @Test
+    void venuesAreInTheAmericasEuropeAndAsia() {
+        List<org.tauasa.faux.model.Venue> venues = DATA.venues();
+        assertTrue(venues.size() >= 10_000, "venues: " + venues.size());
+        Set<String> iso = java.util.Set.of(java.util.Locale.getISOCountries());
+        // No Africa or Oceania.
+        Set<String> elsewhere = Set.of("AU", "NZ", "ZA", "EG", "NG", "KE", "MA", "FJ");
+        java.util.Map<String, Long> byCountry = new java.util.HashMap<>();
+        Set<String> seen = new java.util.HashSet<>();
+        for (var v : venues) {
+            String c = v.address().country();
+            assertTrue(iso.contains(c) && !elsewhere.contains(c), v.toString());
+            assertTrue(!v.name().isEmpty() && !v.kind().isEmpty() && !v.address().city().isEmpty(), v.toString());
+            assertEquals(c.equals("US"), !v.address().state().isEmpty(), v.toString());
+            if (c.equals("US")) {
+                // The capital too: venues, unlike companies, include Washington, DC's.
+                assertTrue(STATES.contains(v.address().state()) || v.address().state().equals("DC"), v.toString());
+            }
+            assertTrue(v.website().isEmpty() || v.website().matches("(?i)https?://\\S+"), v.toString());
+            assertTrue(seen.add(v.name().toLowerCase(java.util.Locale.ROOT) + "|" + v.address().city() + "|" + c),
+                    "listed twice: " + v);
+            byCountry.merge(c, 1L, Long::sum);
+        }
+        assertTrue(byCountry.getOrDefault("US", 0L) >= 3000, "US venues: " + byCountry.get("US"));
+        assertTrue(byCountry.getOrDefault("JP", 0L) >= 300, "Japanese venues: " + byCountry.get("JP"));
+        assertTrue(byCountry.size() >= 80, "countries: " + byCountry.size());
+        // Purpose-built venues come first, so the list opens with them.
+        assertTrue(venues.subList(0, 1000).stream().noneMatch(v -> v.kind().equals("theatre")
+                || v.kind().equals("stadium")));
+    }
 }

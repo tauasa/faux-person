@@ -4,6 +4,7 @@ import org.tauasa.faux.model.Address;
 import org.tauasa.faux.model.Company;
 import org.tauasa.faux.model.Gender;
 import org.tauasa.faux.model.Region;
+import org.tauasa.faux.model.Venue;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -143,6 +144,7 @@ final class DataSet {
     static final String STREETS = "us_street_names_city_state_zip.txt";
     static final String INTL_STREETS = "intl_streets.txt";
     static final String JOB_TITLES = "job_titles.txt";
+    static final String VENUES = "venues.txt";
 
     private static volatile DataSet instance;
 
@@ -204,6 +206,7 @@ final class DataSet {
         names.add(STREETS);
         names.add(INTL_STREETS);
         names.add(JOB_TITLES);
+        names.add(VENUES);
         return List.copyOf(names);
     }
 
@@ -246,6 +249,54 @@ final class DataSet {
             }
             return f[0];
         });
+    }
+
+    /** Read on first use, since only {@link VenueGenerator} needs them. */
+    private volatile List<Venue> venues;
+
+    /**
+     * Every venue, in file order. Read the first time it's asked for, so a
+     * generator of people or companies doesn't pay for it, and a bad line in a
+     * data directory's {@code venues.txt} is reported then.
+     *
+     * @throws IllegalStateException if the file is empty or has a bad line
+     */
+    List<Venue> venues() {
+        List<Venue> v = venues;
+        if (v == null) {
+            synchronized (this) {
+                v = venues;
+                if (v == null) {
+                    venues = v = read(VENUES, 12, DataSet::venue);
+                }
+            }
+        }
+        return v;
+    }
+
+    /**
+     * Parses {@code name|kind|street|city|state|postalCode|country|latitude|longitude|website|capacity|description}.
+     * The street, state, postal code, website and description may be empty, and the capacity is 0 where unknown.
+     */
+    static Venue venue(String[] f) {
+        if (f[0].isEmpty() || f[1].isEmpty() || f[3].isEmpty()) {
+            throw new IllegalArgumentException("a venue needs a name, a kind and a city");
+        }
+        if (f[6].length() != 2) {
+            throw new IllegalArgumentException("country must be a two-letter code: " + f[6]);
+        }
+        double lat;
+        double lon;
+        int capacity;
+        try {
+            lat = Double.parseDouble(f[7]);
+            lon = Double.parseDouble(f[8]);
+            capacity = f[10].isEmpty() ? 0 : Integer.parseInt(f[10]);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("latitude, longitude and capacity must be numbers: " + e.getMessage());
+        }
+        return new Venue(f[0], f[1], f.length > 11 ? f[11] : "", new Address(f[2], f[3], f[4], f[5], f[6]),
+                lat, lon, f[9], capacity);
     }
 
     /**
