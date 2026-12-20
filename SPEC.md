@@ -6,7 +6,7 @@ companies on their own.
 
 | | |
 |---|---|
-| Coordinates | `org.tauasa:faux-person:0.10.0` |
+| Coordinates | `org.tauasa:faux-person:1.0.0` |
 | Packages | `org.tauasa.faux` (the generator), `.model` (the records), `.cli` (the tool) |
 | Java | 21 (`maven.compiler.release=21`) |
 | Build | Maven |
@@ -19,6 +19,7 @@ Dated rulings by the project owner. Change one only by writing a new dated line.
 
 | Date | Decision |
 |---|---|
+| 2026-12-19 | From 1.0.0, **a refresh of the bundled data is a minor version**, though it changes what a seed produces; it was going to be a major one. A change to the draw order or a range is still major. Anyone who needs the same output pins an exact version (*Versioning*) |
 | 2026-12-19 | For 1.0.0: **20,000 companies**, up from 8,000: 10,000 in the US and 10,000 in 182 other countries, mostly in Europe. Countries outside Europe keep at most 200 each (120 before, for every country); European ones have no limit. **Dutch companies** are in for the first time: Wikidata gives the code `NL` to the Kingdom of the Netherlands rather than the country, so the query never found them. Lenovo, Hyundai, Kenzo and Davidoff, which the query no longer finds, are **kept by hand**. The adult industry is left out. So **every seed's employers, emails and, for some, addresses change**; nothing else does |
 | 2026-12-14 | For 0.9.0: **`Person` gains `jobTitle`**, its last component, drawn uniformly from `job_titles.txt`, 393 common titles written by hand for faux-person. Titles come from **a stream of their own**, `SplittableRandom(seed ^ JOB_STREAM)`, not the one every other field draws from, so **every seed's people are 0.8.0's, each with a job title**, and `split()` splits both streams. The title doesn't depend on the region, the employer or the age. The eight-argument constructor stays, with an empty job title, so code that builds a `Person` by hand still compiles. The person CLI adds a `job` pipe column last, a `jobTitle` JSON field before `employer`, and `text` says `works as <title> at <employer>` |
 | 2026-12-05 | For 0.7.0: **4,000 US companies**, up from 1,500. After revenue and listed companies run out, they come from US businesses ranked by employees, then by how many Wikipedia language editions have an article on them. A US company whose marked domain's first label another company already has, in either file, is left out, as the international build already did. Every US business over $2.4B in Wikidata revenue, about the Fortune 1000's smallest, is included where it has a website and a US headquarters: the Fortune list itself is Fortune's, so it isn't the source. `WESTERN` people draw from every company, so about half of them now work, and live, in the US, where it was about a quarter; `CompanyGenerator` the same. So **every seed's employers, emails and, for some, addresses change**; names, dates of birth and phones don't |
@@ -419,6 +420,14 @@ the bundled files' shape.
 
 ## Versioning
 
-Semantic versioning. A change to the draw order, a range or a bundled file
-changes what a seed produces. That breaks golden files downstream, so it's a
-minor bump on 0.x and a major one after 1.0, with a line in `CHANGELOG.md`.
+Semantic versioning, from 1.0.0:
+
+- **Major:** a change that breaks code that uses the library, or a change to
+  the draw order or a range, which changes what every seed produces.
+- **Minor:** a new feature, or a refresh of the bundled data. New data also
+  changes what a seed produces, so a minor version can break golden files
+  downstream: pin an exact version where the output has to stay the same.
+- **Patch:** a fix that leaves every seed's output as it was.
+
+Any change to what a seed produces gets a line in `CHANGELOG.md` saying what
+changed. On 0.x, each of these was a minor version.

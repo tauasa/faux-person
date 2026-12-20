@@ -134,10 +134,14 @@ The artifact is on Maven Central. Add it to your project (usually in _test_ scop
 <dependency>
   <groupId>org.tauasa</groupId>
   <artifactId>faux-person</artifactId>
-  <version>0.10.0</version>
+  <version>1.0.0</version>
   <scope>test</scope>
 </dependency>
 ```
+
+A minor version can refresh the data, which changes what each seed gives. If a
+test compares exact output, pin the exact version and read
+[CHANGELOG.md](CHANGELOG.md) before you update.
 
 Generate people:
 
@@ -354,7 +358,7 @@ directly:
 
 ```bash
 mvn package
-java -jar target/faux-person-1.0.0-SNAPSHOT.jar -n 5 -f json
+java -jar target/faux-person-1.0.0.jar -n 5 -f json
 ```
 
 `pipe` prints a header row and then 16 `|`-separated columns. `native` is
@@ -433,8 +437,8 @@ Taylor Wessing [faux], Düsseldorf, DE (taylorwessing.example)
 one company with its city, state and domain, per line. Without the scripts, run their classes from the jar:
 
 ```bash
-java -cp target/faux-person-1.0.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxNameCli -n 5
-java -cp target/faux-person-1.0.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
+java -cp target/faux-person-1.0.0.jar org.tauasa.faux.cli.FauxNameCli -n 5
+java -cp target/faux-person-1.0.0.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
 ```
 
 The three scripts share their code in `faux-common.sh`, which isn't run on its
