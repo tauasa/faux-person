@@ -5,8 +5,11 @@ range or a bundled file changes what a seed produces, so it's called out here
 (see *Versioning* in [SPEC.md](SPEC.md)). Earlier rulings are in SPEC.md's
 *Decisions* table.
 
-## Unreleased
+## 1.0.0 (2026-12-19)
 
+- **Versioning:** from here on, a refresh of the bundled data is a minor
+  version, though it changes what a seed gives. Pin an exact version where the
+  output has to stay the same.
 - **20,000 companies,** up from 8,000: 10,000 in the US and 10,000 in 182
   other countries, 6,735 of them in Europe. A country outside Europe has at
   most 200. No two share a marked domain (`sony.example`).
