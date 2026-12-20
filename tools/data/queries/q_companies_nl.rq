@@ -1,0 +1,28 @@
+PREFIX wikibase: <http://wikiba.se/ontology#>
+# q_companies_intl.rq for the Netherlands alone. Wikidata gives the ISO code NL
+# to the Kingdom of the Netherlands (Q29999), while companies and cities have
+# the country itself (Q55), which has no code, so that query finds none of them.
+SELECT ?co ?name ?site ?hqIso ?hqName ?hqIsPlace ?admName ?links
+       (GROUP_CONCAT(DISTINCT ?i; separator=" ") AS ?isos) (MAX(?emp) AS ?employees) WHERE {
+  ?co wdt:P17 wd:Q55; wikibase:sitelinks ?links. FILTER(?links >= 4)
+  ?co wdt:P31/wdt:P279* wd:Q4830453.
+  FILTER NOT EXISTS { ?co wdt:P17 wd:Q30 }
+  FILTER NOT EXISTS { ?co wdt:P576 ?dissolved }
+  FILTER NOT EXISTS {
+    VALUES ?not { wd:Q3918 wd:Q2385804 wd:Q66344 wd:Q847017 wd:Q16917 wd:Q31855 wd:Q327333 wd:Q2659904 }
+    ?co wdt:P31/wdt:P279* ?not
+  }
+  ?co wdt:P856 ?site.
+  # English, or Wikidata's "multiple languages" label where there's no English one.
+  OPTIONAL { ?co rdfs:label ?nameEn. FILTER(LANG(?nameEn) = "en") }
+  OPTIONAL { ?co rdfs:label ?nameMul. FILTER(LANG(?nameMul) = "mul") }
+  BIND(COALESCE(?nameEn, ?nameMul) AS ?name) FILTER(BOUND(?name))
+  OPTIONAL { ?co wdt:P1128 ?emp }
+  ?co wdt:P159 ?hq. ?hq wdt:P17 wd:Q55.
+  OPTIONAL { ?hq rdfs:label ?hqEn. FILTER(LANG(?hqEn) = "en") }
+  OPTIONAL { ?hq rdfs:label ?hqMul. FILTER(LANG(?hqMul) = "mul") }
+  BIND(COALESCE(?hqEn, ?hqMul) AS ?hqName) FILTER(BOUND(?hqName))
+  OPTIONAL { ?hq wdt:P31/wdt:P279* wd:Q486972. BIND(true AS ?hqIsPlace) }
+  OPTIONAL { ?hq wdt:P131 ?adm. ?adm wdt:P31/wdt:P279* wd:Q486972. ?adm rdfs:label ?admName. FILTER(LANG(?admName) = "en") }
+  BIND("NL" AS ?hqIso) BIND("NL" AS ?i)
+} GROUP BY ?co ?name ?site ?hqIso ?hqName ?hqIsPlace ?admName ?links ORDER BY DESC(?links)

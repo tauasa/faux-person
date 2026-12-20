@@ -1,7 +1,11 @@
 """Build intl_streets.txt: addresses for people who live outside the US.
 
 usage: python3 -I build_streets_intl.py <streets_intl.csv> <cities1000.txt> <postal allCountries.txt>
-                                        <intl_companies_domains.txt> <out-dir> <per-country> <min-streets>
+                                        <intl_companies_domains.txt> <out-dir> <per-country> <min-streets> [add]
+
+<streets_intl.csv> can be several files, separated by commas. With `add`, the
+countries already in <out-dir>/intl_streets.txt keep their lines, and only the
+others are built.
 
 A person lives in their employer's country, so there's a line for every country
 in intl_companies_domains.txt. One line per street: country|street|city|postal.
@@ -103,12 +107,17 @@ def street_name(labels):
     return None
 
 
-def main(streets_csv, cities_txt, postal_txt, companies, out, per_country, min_streets):
+def main(streets_csv, cities_txt, postal_txt, companies, out, per_country, min_streets, mode=""):
     per_country, min_streets = int(per_country), int(min_streets)
+    kept = []
+    if mode == "add":
+        with open(f"{out}/intl_streets.txt", encoding="utf-8") as fh:
+            kept = [line.rstrip("\n") for line in fh if line.strip() and not line.startswith("#")]
     wanted = set()
     for line in open(companies, encoding="utf-8"):
         if line.strip() and not line.startswith("#"):
             wanted.add(line.rstrip("\n").split("|")[2])
+    wanted -= {line.split("|")[0] for line in kept}
 
     places, towns, biggest = Grid(), Grid(), defaultdict(list)
     for line in open(cities_txt, encoding="utf-8"):
@@ -138,8 +147,8 @@ def main(streets_csv, cities_txt, postal_txt, companies, out, per_country, min_s
     # Per street, only what's needed: its country (or None once it has two),
     # where it is, and its usable name in each language.
     streets = {}
-    with open(streets_csv, encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
+    for path in streets_csv.split(","):
+        for row in csv.DictReader(open(path, encoding="utf-8", newline="")):
             m = POINT.match(row["coord"])
             if not m or row["lang"] not in RANK or row["iso"] not in wanted:
                 continue
@@ -193,6 +202,7 @@ def main(streets_csv, cities_txt, postal_txt, companies, out, per_country, min_s
         if not picks:
             raise SystemExit(f"no places at all for {iso}")
         lines += [f"{iso}|{street}|{city}|{code}" for street, city, code in picks]
+    lines += kept
     lines.sort(key=lambda l: [p.lower() for p in l.split("|")])
     with open(f"{out}/intl_streets.txt", "w", encoding="utf-8", newline="\n") as fh:
         fh.write("# country|street|city|postal; streets from Wikidata (CC0), city and postal code from GeoNames "
@@ -204,4 +214,4 @@ def main(streets_csv, cities_txt, postal_txt, companies, out, per_country, min_s
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:8])
+    main(*sys.argv[1:9])

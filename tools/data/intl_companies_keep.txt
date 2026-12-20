@@ -1,0 +1,7 @@
+# Companies build_companies_intl.py always includes, whatever the query gives:
+# name|HQ city|country|domain. Kept by hand, since Wikidata's records for them
+# changed after the 2026-11-26 build and the query no longer finds them.
+Lenovo|Beijing|CN|lenovo.com
+Hyundai|Seoul|KR|hyundaigroup.com
+Kenzo|Paris|FR|kenzo.com
+Davidoff|Basel|CH|davidoff.com

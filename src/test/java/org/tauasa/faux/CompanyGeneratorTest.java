@@ -100,7 +100,7 @@ class CompanyGeneratorTest {
         List<Company> real = CompanyGenerator.builder().realCompanies(true).build().all();
         assertEquals(DATA.companies, real);
         assertEquals(real.size(), Set.copyOf(real).size(), "no two are equal");
-        assertTrue(real.size() > 7_000, "the US and international companies: " + real.size());
+        assertTrue(real.size() > 15_000, "the US and international companies: " + real.size());
         assertThrows(UnsupportedOperationException.class, () -> real.add(real.get(0)));
     }
 

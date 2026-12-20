@@ -25,7 +25,9 @@ business to keep. Each US business over CUTOFF in revenue (about the Fortune
 1000's smallest) that still isn't in the file is printed with the reason.
 
 Left out: .edu/.org/.gov/.mil domains and names like "University" or
-"Foundation", since Wikidata types some of those as businesses.
+"Foundation", since Wikidata types some of those as businesses. From the last
+source, names like "Theatre" or "Building" too, since most are places. So is
+the adult industry: the ids in companies_adult.csv, beside the first source.
 
 Domain: the registrable part of the official website
 (corporate.exxonmobil.com -> exxonmobil.com), preferring .com. Marked, a
@@ -59,6 +61,11 @@ NON_COMMERCIAL_TLDS = (".edu", ".org", ".gov", ".mil")
 NOT_A_COMPANY = re.compile(r"\b(University|College|School|Schools|Society|Foundation|Association|Hospital|"
                            r"Museum|Church|Diocese|Charities|Council|Agency|Department|Authority|Commission|"
                            r"Institute|Academy|Library|Orchestra|Opera|YMCA|YWCA|Postal Service)\b", re.I)
+# In the last source, which is ranked by Wikipedia coverage alone, some of the
+# businesses are really famous buildings and theaters.
+A_PLACE = re.compile(r"\b(Building|Theat(?:er|re)s?|Playhouse|Auditorium|Ballroom|Amphitheat(?:er|re)|"
+                     r"Gallery|Cemetery|Mansion)\b", re.I)
+NOTE = re.compile(r"\s+\([^()]*\)$")  # Rhythm (United States) -> Rhythm
 CUTOFF = 2.4e9  # USD revenue: about the smallest in the Fortune 1000
 POINT = re.compile(r"POINT\(([-0-9.eE]+) ([-0-9.eE]+)\)")
 
@@ -84,7 +91,7 @@ def load_places(path):
     for line in open(path, encoding="utf-8"):
         f = line.split("\t")
         if f[8] == "US" and f[10] in ABBR.values() and f[6] == "P":
-            out.append((f[1], f[10], float(f[4]), float(f[5]), int(f[14] or 0), f[7]))
+            out.append((f[1].split(" (")[0], f[10], float(f[4]), float(f[5]), int(f[14] or 0), f[7]))
     return out
 
 
@@ -143,7 +150,7 @@ def load_overrides():
 def companies(path, places, by_name):
     cos = OrderedDict()
     for r in csv.DictReader(open(path, encoding="utf-8")):
-        c = cos.setdefault(r["co"], {"id": r["co"].rsplit("/", 1)[-1], "name": r["name"], "rank": float(r["rev"]),
+        c = cos.setdefault(r["co"], {"id": r["co"].rsplit("/", 1)[-1], "name": NOTE.sub("", r["name"]), "rank": float(r["rev"]),
                                     "big": path == SOURCES[0], "domains": Counter(), "hq": Counter()})
         d = domain(r["site"])
         if d:
@@ -177,13 +184,15 @@ def main(out, limit, places_path, postal_path, *sources):
                     if not l.startswith("#"))
     except FileNotFoundError:
         pass
+    adult = {r["co"].rsplit("/", 1)[-1]
+             for r in csv.DictReader(open(Path(sources[0]).with_name("companies_adult.csv"), encoding="utf-8"))}
     for src in sources:
         for c in companies(src, places, by_name):
             if len(lines) >= limit:
                 break
             action, value = overrides.get(c["id"], (None, None))
             big = c["big"] and c["rank"] >= CUTOFF
-            if action == "drop":
+            if action == "drop" or c["id"] in adult:
                 continue
             if action == "hq":
                 c["hq"] = Counter({tuple(value.split("|")): 1})
@@ -192,7 +201,7 @@ def main(out, limit, places_path, postal_path, *sources):
                 if big:
                     missed[c["name"]] = "no website" if not c["domains"] else "no US headquarters"
                 continue
-            if NOT_A_COMPANY.search(c["name"]):
+            if NOT_A_COMPANY.search(c["name"]) or (src == sources[-1] and A_PLACE.search(c["name"])):
                 continue
             ok = [d for d in c["domains"] if action == "allow" or not d.endswith(NON_COMMERCIAL_TLDS)]
             if not ok:

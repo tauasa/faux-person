@@ -1,0 +1,13 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# q_streets_intl.rq for the Netherlands alone, whose streets have the country
+# Q55, which has no ISO code on Wikidata (see q_companies_nl.rq).
+SELECT ?s ?iso ?coord ?lang ?label WHERE {
+  VALUES ?type { wd:Q79007 wd:Q7543083 wd:Q54114 }
+  ?s wdt:P31 ?type.
+  ?s wdt:P17 wd:Q55.
+  ?s wdt:P625 ?coord.
+  ?s rdfs:label ?label.
+  BIND(LANG(?label) AS ?lang)
+  VALUES ?lang { "nl" "mul" "en" }
+  BIND("NL" AS ?iso)
+}

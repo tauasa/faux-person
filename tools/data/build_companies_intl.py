@@ -1,14 +1,17 @@
 """Build intl_companies_domains.txt from Wikidata query results.
 
-usage: python3 -I build_companies_intl.py <companies_intl.csv> <public_suffix_list.dat> <out-dir> <per-country cap> <limit>
+usage: python3 -I build_companies_intl.py <companies_intl.csv> <public_suffix_list.dat> <out-dir> <cap outside Europe> <limit>
+       <companies_nl.csv>...
 
-The input is q_companies_intl.rq's result: businesses with an English name, an
+The input is q_companies_intl.rq's result, and q_companies_nl.rq's for the
+Netherlands, which the first can't find: businesses with an English name, an
 official website and a headquarters, none of whose countries is the US, and
 that Wikidata doesn't type as a university, school, central bank, sports club,
 hospital, research institute or public body. Companies are ranked by how many
-Wikipedia language editions have an article on them, then by employees, and at
-most <per-country cap> are kept per country, up to <limit> in all, so a few
-large economies don't fill the list.
+Wikipedia language editions have an article on them, then by employees, up to
+<limit> in all. At most <cap outside Europe> are kept for each country outside
+Europe, so a few large economies don't fill the list. European countries have
+no cap.
 
 One line per company: name|HQ city|country|domain.
 
@@ -23,7 +26,8 @@ A company whose HQ can't be placed is left out.
 
 Left out by name and domain as well, as for the US list: schools, hospitals,
 public bodies, clubs, charities and performing-arts companies, in several
-languages, and .edu, .gov, .org, .int and academic domains. Also names that
+languages, the adult industry (the ids in companies_adult.csv, beside the first
+input), and .edu, .gov, .org, .int and academic domains. Also names that
 aren't in Latin letters, and domains under a brand top-level domain
 (global.toyota), since the marked domain keeps only the label before the suffix.
 
@@ -32,6 +36,9 @@ List (www.sony.co.jp -> sony.co.jp; sbi.bank.in -> sbi.bank.in, not bank.in).
 Marked, a domain keeps its first label (sony.example), so a company whose first
 label a higher-ranked company, or any US company in us_companies_domains.txt,
 already has is skipped.
+
+intl_companies_keep.txt, beside this script, lists companies that are always
+included, first in the file: well-known ones the query no longer finds.
 
 Ties in rank are broken on the company's Wikidata id, then its domain, so the
 same query result always gives the same file.
@@ -42,6 +49,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from pathlib import Path
 from urllib.parse import urlparse
 
 GENERIC = {"com", "net", "biz", "info"}
@@ -52,7 +60,7 @@ NOT_A_BUSINESS = re.compile(
     r"club|f\.?c\.?|a\.?c\.?|foundation|party|church|government|police|army|navy|air force|commission|"
     r"bureau|directorate|department|parliament|court|embassy|theat(?:re|er)|orchestra|philharmoni\w*|"
     r"symphony|ballet|op[ée]ra(?:-comique)?|festival|airport|olympic|red cross|red crescent|scouts?|"
-    r"charity|trust fund|choir|statistic\w*|office of|central bank|reconstruction and development|"
+    r"charity|trust fund|\w*museum|teat\w*|choir|statistic\w*|office of|central bank|reconstruction and development|"
     r"national bank of|bank of (?:england|japan|canada|france|italy|spain|korea|russia|china|israel|"
     r"thailand|mexico|brazil|slovenia)|"
     # The same in other languages: universities, schools, libraries, hospitals,
@@ -69,6 +77,10 @@ CENTRAL_BANKS = re.compile(r"^(swiss|austrian|hungarian|croatian|czech|polish|da
 CITY_PREFIX = re.compile(r"^(?:Metropolitan City of|Province of|Stadtbezirk|Ostankinsky District of) (.+)$")
 ARRONDISSEMENT = re.compile(r"^\d+(?:st|nd|rd|th|er|e) arrondissement of (.+)$")
 NOT_ISO = {"XK"}
+NOTE = re.compile(r"\s+\([^()]*\)$")  # Moritz (beer) -> Moritz
+# GeoNames' continent EU, without XK.
+EUROPE = set("AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV "
+             "MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA".split())
 LATIN = re.compile(r"^[0-9A-Za-zÀ-ɏ&'’.,()+/ -]+$")
 
 
@@ -133,15 +145,20 @@ def city_of(row):
     return city
 
 
-def main(src, psl_path, out, cap, limit):
+def main(src, psl_path, out, cap, limit, *more):
     cap, limit = int(cap), int(limit)
     psl = load_psl(psl_path)
     us = [l.split("|") for l in open(f"{out}/us_companies_domains.txt", encoding="utf-8") if not l.startswith("#")]
     taken = {d.strip().split(".")[0] for *_, d in us}
 
+    adult = {r["co"] for r in csv.DictReader(open(Path(src).with_name("companies_adult.csv"), encoding="utf-8"))}
+
     best = {}
-    for r in csv.DictReader(open(src, encoding="utf-8")):
-        name = unicodedata.normalize("NFC", r["name"].strip())
+    rows = (r for path in (src, *more) for r in csv.DictReader(open(path, encoding="utf-8")))
+    for r in rows:
+        if r["co"] in adult:
+            continue
+        name = NOTE.sub("", unicodedata.normalize("NFC", r["name"].strip()))
         city = city_of(r)
         iso = r["hqIso"]
         dom = domain(r["site"], psl)
@@ -158,14 +175,25 @@ def main(src, psl_path, out, cap, limit):
         cand = ((int(r["links"]), float(r["employees"] or 0)), dom.endswith(".com"), -len(dom), dom, city,
                 name, iso, co)
         cur = best.get(co)
-        if cur is None or cand[:5] > cur[:5]:
+        if cur is None or cand[:6] > cur[:6]:
             best[co] = cand
 
     per_country, out_lines = Counter(), []
+    kept = set()
+    for line in open(Path(__file__).with_name("intl_companies_keep.txt"), encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            name, _, iso, dom = line.strip().split("|")
+            label = dom.split(".")[0]
+            if label in taken:
+                raise SystemExit(f"{name}: {label}.example is taken by a US company")
+            taken.add(label)
+            kept.add(name)
+            per_country[iso] += 1
+            out_lines.append(line.strip())
     ranked = sorted(best.values(), key=lambda t: (-t[0][0], -t[0][1], int(t[7][1:]), t[3]))
     for _, _, _, dom, city, name, iso, _ in ranked:
         label = dom.split(".")[0]
-        if label in taken or per_country[iso] >= cap:
+        if name in kept or label in taken or (iso not in EUROPE and per_country[iso] >= cap):
             continue
         taken.add(label)
         per_country[iso] += 1
@@ -183,4 +211,4 @@ def main(src, psl_path, out, cap, limit):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:])

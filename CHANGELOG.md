@@ -7,6 +7,21 @@ range or a bundled file changes what a seed produces, so it's called out here
 
 ## Unreleased
 
+- **20,000 companies,** up from 8,000: 10,000 in the US and 10,000 in 182
+  other countries, 6,735 of them in Europe. A country outside Europe has at
+  most 200. No two share a marked domain (`sony.example`).
+- **Dutch companies** for the first time: 293, such as Philips, ASML and KLM.
+- **Left out:** adult-industry companies, 10 famous theatres and buildings
+  that aren't employers, and about 20 companies Wikidata's records no longer
+  support. Notes after a name are gone too (`Portola Pharmaceuticals (United
+  States)` is now `Portola Pharmaceuticals`).
+- **Addresses** for the 12 new countries: 50 streets for the Netherlands and
+  46 for Uruguay, cities for the rest. The other countries' lines are unchanged.
+- **Seeds:** every seed's employers and emails change, and so do the addresses
+  of people whose employer moves to another country. Of seed 42's first 1,000
+  people, 981 have a new employer and 198 a new address. Names, dates of
+  birth, phones and job titles don't change.
+- **Jar:** grows from 1.5 MB to 1.7 MB.
 - **Java 21:** the library is now built for Java 21 (`maven.compiler.release=21`)
   and needs Java 21 or later to run. Projects still on Java 17 stay on 0.10.0.
 
