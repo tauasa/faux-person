@@ -1,4 +1,4 @@
-# country|street|city|postal; streets from Wikidata (CC0), city and postal code from GeoNames (CC BY 4.0), see NOTICE; an empty street means the country has a city line only; built 2026-11-27
+# country|street|city|postal; streets from Wikidata (CC0), city and postal code from GeoNames (CC BY 4.0), see NOTICE; an empty street means the country has a city line only; built 2026-12-19
 AD||Aixirivall|AD600
 AD||Andorra la Vella|AD500
 AD||Anyos|AD500
@@ -1314,6 +1314,56 @@ CF||Paoua|
 CF||Sibut|
 CF||Yaloke|
 CF||Zemio|
+CG||Abala|
+CG||Betou|
+CG||Bouansa|
+CG||Boundji|
+CG||Brazzaville|
+CG||Divenie|
+CG||Djambala|
+CG||Dolisie|
+CG||Dongou|
+CG||Enyelle|
+CG||Epena|
+CG||Etoumbi|
+CG||Ewo|
+CG||Gamboma|
+CG||Hinda|
+CG||Impfondo|
+CG||Kayes|
+CG||Kelle|
+CG||Kibangou|
+CG||Kimongo|
+CG||Kindamba|
+CG||Kinkala|
+CG||Komono|
+CG||Lekana|
+CG||Loandjili|
+CG||Loudima|
+CG||Loukolela|
+CG||Loutete|
+CG||Makabana|
+CG||Makoua|
+CG||Mbinda|
+CG||Mindouli|
+CG||Mokeko|
+CG||Mossaka|
+CG||Mossendjo|
+CG||Mouyondzi|
+CG||Ngo|
+CG||Nkayi|
+CG||Ntokou-Raymondville|
+CG||Nzassi|
+CG||Olombo|
+CG||Ouesso|
+CG||Owando|
+CG||Oyo|
+CG||Pointe-Noire|
+CG||Pokola|
+CG||Sembe|
+CG||Sibiti|
+CG||Souanke|
+CG||Zanaga|
 CH|Anwilerstrasse|Reinach|4059
 CH|Bannwegli|Riehen|4126
 CH|Baumackerstrasse|Opfikon|8050
@@ -1764,6 +1814,16 @@ CV||Tarrafal de Sao Nicolau|
 CV||Veneza|
 CV||Vila do Maio|
 CV||Zona Tenda|
+CW||Bandabou|
+CW||Bandariba|
+CW||Barber|
+CW||Brievengat|
+CW||Dorp Soto|
+CW||Santa Rosa|
+CW||Sint Michiel Liber|
+CW||St. Michiel|
+CW||Tera Kora|
+CW||Willemstad|
 CY||Agios Dometios|2373
 CY||Aglantzia|2123
 CY||Akaki|2720
@@ -2221,6 +2281,23 @@ EG|Saleh Abd El-Karim|Alexandria|
 EG|Street 4|Alexandria|
 EG|Suez Canal Road|Alexandria|
 EG|Talaat Harb Street|Cairo|
+ER||Adi Keyh|
+ER||Af'abet|
+ER||Ak'ordat|
+ER||Areza|
+ER||Asmara|
+ER||Assab|
+ER||Badme|
+ER||Barentu|
+ER||Dbarwa|
+ER||Dehalak' Kebir|
+ER||Dek'emhare|
+ER||Edd|
+ER||Himora|
+ER||Keren|
+ER||Mai-Mne|
+ER||Massawa|
+ER||Mendefera|
 ES|Acera del Casino|Granada|18005
 ES|avenida de Medina Azahara|Cordoba|14191
 ES|CA 213|Conil de la Frontera|11140
@@ -2687,6 +2764,56 @@ GL||Sisimiut|3911
 GL||Tasiilaq|3913
 GL||Upernavik|3962
 GL||Uummannaq|3961
+GN||Albaderia|
+GN||Arfa Moussaia|
+GN||Banko|
+GN||Beyla|
+GN||Bissikrima|
+GN||Boke|
+GN||Camayenne|
+GN||Conakry|
+GN||Coyah|
+GN||Dabola|
+GN||Dinguiraye|
+GN||Dixinn|
+GN||Dogomet|
+GN||Donghol-Sigon|
+GN||Douako|
+GN||Dubreka|
+GN||Faranah|
+GN||Forecariah|
+GN||Fria|
+GN||Gueckedou|
+GN||Kamabi|
+GN||Kamsar|
+GN||Kankan|
+GN||Kerouane|
+GN||Kindia|
+GN||Kintinian|
+GN||Kissidougou|
+GN||Kolaboui|
+GN||Kolente|
+GN||Koumbia|
+GN||Koundara|
+GN||Kouroussa|
+GN||Labe|
+GN||Lola|
+GN||Macenta|
+GN||Mamou|
+GN||Mandiana|
+GN||Maneah|
+GN||Moussadou|
+GN||Nongoa|
+GN||Nzerekore|
+GN||Pita|
+GN||Sangaredi|
+GN||Siguiri|
+GN||Telimele|
+GN||Timbo|
+GN||Tomba kanssa|
+GN||Tougue|
+GN||Wendou Borou|
+GN||Yende Millimou|
 GQ||Abaamang|
 GQ||Aconibe|
 GQ||Acurenam|
@@ -3382,6 +3509,56 @@ JE||Saint John|JE4
 JE||St Lawrence|JE4
 JE||St Martin|JE4
 JE||Trinity|JE4
+JM||Above Rocks|
+JM||Anchovy|
+JM||Annotto Bay|
+JM||Bamboo|
+JM||Barbican|
+JM||Barrett Town|
+JM||Black River|
+JM||Bog Walk|
+JM||Bull Savannah|
+JM||Chapelton|
+JM||Coleyville|
+JM||Constant Spring|
+JM||Discovery Bay|
+JM||Duncans|
+JM||Ewarton|
+JM||Falmouth|
+JM||Grange Hill|
+JM||Half Way Tree|
+JM||Hayes|
+JM||Kingston|
+JM||Linstead|
+JM||Lionel Town|
+JM||Little London|
+JM||Lucea|
+JM||Mandeville|
+JM||May Pen|
+JM||Montego Bay|
+JM||Morant Bay|
+JM||Negril|
+JM||Ocho Rios|
+JM||Old Harbour|
+JM||Old Harbour Bay|
+JM||Oracabessa|
+JM||Point Hill|
+JM||Port Antonio|
+JM||Port Maria|
+JM||Portmore|
+JM||Porus|
+JM||Riversdale|
+JM||Runaway Bay|
+JM||Saint Ann's Bay|
+JM||Sandy Bay|
+JM||Santa Cruz|
+JM||Savanna-la-Mar|
+JM||Seaforth|
+JM||Spanish Town|
+JM||Stony Hill|
+JM||Tower Hill|
+JM||Whithorn|
+JM||Yallahs|
 JO||'Ajlun|
 JO||Al Azraq ash Shamali|
 JO||Al Fuhays|
@@ -5183,6 +5360,56 @@ NG|Sanni Adewale Street|Lagos|
 NG|Sarki Tafida Street|Abuja|
 NG|Saviour Street|Lagos|
 NG|Uzii street|Onitsha|
+NL|Akkerrand|Goes|4491
+NL|Atlantastraat|Rijswijk|2548
+NL|Berkenlaan|Didam|7037
+NL|Bonhoefferhage|Emmeloord|8302
+NL|Boomkampsweg|Rijssen|7468
+NL|Bosweg|Zutphen|7241
+NL|Chopinstraat|Brunssum|6444
+NL|De Putter|Wierden|7671
+NL|Europalaan|Pijnacker|2641
+NL|Fabriekstraat|Apeldoorn|7311
+NL|Fazantelaan|Weesp|1394
+NL|Florijn|Boxtel|5282
+NL|Giessenlaan|Gorinchem|3381
+NL|Goudseweg|Gouda|2808
+NL|Halve Weg|Elst|6515
+NL|Handelseweg|Epe|8611
+NL|Hendrik Schoutenstraat|Leusden|3791
+NL|Houwerdastraat|Delfzijl|9902
+NL|Iewei|Sneek|8623
+NL|Jacob van der Wielelaan|Rijswijk|2283
+NL|Kil|Apeldoorn|7333
+NL|Kotkampsweg|Tubbergen|7664
+NL|Kroonweg|Sliedrecht|3362
+NL|Lage Landenlaan|Apeldoorn|7325
+NL|Landskroonweer|Sliedrecht|3363
+NL|Linderveld|Weert|6015
+NL|Maestweg|Roermond|6099
+NL|Menuetstraat|Venray|5802
+NL|Olijfwilgstraat|Nijmegen|6523
+NL|Oosterveldstraat|Hengelo|7558
+NL|Oud-Loosdrechtsedijk|Hilversum|1231
+NL|Oude Kampweg|Emmen|7875
+NL|Prinses Marijkestraat|Middelharnis|4311
+NL|Ranonkel|Wisch|7081
+NL|Rhienderensestraat|Brummen|6971
+NL|Rijtse Akkers|Tilburg|5037
+NL|Ruusbroechof|Alkmaar|1813
+NL|Schoonhovenhof|Elst|6843
+NL|Steenovenweg|Leerdam|4145
+NL|Stouweweg|Dalfsen|7734
+NL|Van Bylandtpad|Tilburg|5046
+NL|Vissersdijk|Middelharnis|3241
+NL|Vogelwikke|Kampen|8271
+NL|Vogelzang|Maastricht|6245
+NL|Vossemeersepoort|Bergen op Zoom|4691
+NL|Welgelegen|Balk|8561
+NL|Wilgenstraat|Spijkenisse|3203
+NL|Wittenkamp|Putten|3851
+NL|Zandscholtenmarke|Zwolle|8016
+NL|Zebrastraat|Nijmegen|6533
 NO|Abbediengveien|Oslo|1366
 NO|Adventveien|Oslo|1366
 NO|Anders Reitans veg|Trondheim|7089
@@ -5782,6 +6009,56 @@ PT|Rua Elias Garcia|Funchal|9240-122
 PT|Rua João de Deus|Lisbon|1999-002
 PT|Rua Nova de São Pedro|Funchal|9064-512
 PT|Travessa João Caetano|Funchal|9064-512
+PY||Aregua|110103
+PY||Asuncion|001015
+PY||Ayolas|080202
+PY||Benjamin Aceval|150211
+PY||Caacupe|030106
+PY||Caaguazu|050215
+PY||Caazapa|060105
+PY||Capiata|110216
+PY||Capitan Bado|130302
+PY||Ciudad del Este|100125
+PY||Colonia General Alfredo Stroessner|051201
+PY||Concepcion|010105
+PY||Coronel Oviedo|050118
+PY||Doctor Juan Eulogio Estigarribia|051202
+PY||Doctor Juan Leon Mallorquin|100401
+PY||Encarnacion|070117
+PY||Eusebio Ayala|030703
+PY||Fernando de la Mora|111438
+PY||Filadelfia|160401
+PY||Guarambare|110404
+PY||Horqueta|010303
+PY||Ita|110501
+PY||Itaugua|110611
+PY||Lambare|110721
+PY||Lima|020601
+PY||Limpio|110815
+PY||Loma Plata|160501
+PY||Mariano Roque Alonso|111011
+PY||Nemby|111207
+PY||Nueva Esperanza|141002
+PY||Paraguari|090103
+PY||Pedro Juan Caballero|130114
+PY||Pilar|120105
+PY||Piribebuy|031403
+PY||Presidente Franco|100222
+PY||Salto del Guaira|140106
+PY||San Antonio|111313
+PY||San Isidro de Curuguaty|140305
+PY||San Juan Bautista|080103
+PY||San Juan Nepomuceno|060702
+PY||San Lorenzo|111423
+PY||San Pedro de Ycuamandyyu|020103
+PY||Santa Rita|101305
+PY||Tobati|031802
+PY||Villa Elisa|111506
+PY||Villa Hayes|150405
+PY||Villarrica|040115
+PY||Villeta|111603
+PY||Yby Yau|010702
+PY||Ypacarai|111703
 QA||Al Ghuwayriyah|
 QA||Al Jumayliyah|
 QA||Al Khawr|
@@ -6289,6 +6566,56 @@ SK|Údernícka ulica|Petrzalka|851 01
 SK|Úvozná ulica|Dubravka|841 10
 SK|Ľubietovská ulica|Bratislava|851 01
 SK|Šuty|Vrakuna|831 07
+SL||Baoma|
+SL||Barma|
+SL||Binkolo|
+SL||Blama|
+SL||Bo|
+SL||Boajibu|
+SL||Bomi|
+SL||Bonthe|
+SL||Buedu|
+SL||Bumpe|
+SL||Bunumbu|
+SL||Daru|
+SL||Foindu|
+SL||Freetown|
+SL||Gandorhun|
+SL||Hangha|
+SL||Hastings|
+SL||Kabala|
+SL||Kailahun|
+SL||Kamakwie|
+SL||Kambia|
+SL||Kassiri|
+SL||Kenema|
+SL||Koidu|
+SL||Kukuna|
+SL||Lunsar|
+SL||Magburaka|
+SL||Makeni|
+SL||Mambolo|
+SL||Mamboma|
+SL||Masingbi|
+SL||Mattru Jong|
+SL||Mile 91|
+SL||Motema|
+SL||Moyamba|
+SL||Njala|
+SL||Panguma|
+SL||Pendembu|
+SL||Port Loko|
+SL||Potoru|
+SL||Pujehun|
+SL||Rokupr|
+SL||Rotifunk|
+SL||Segbwema|
+SL||Sumbuya|
+SL||Tintafor|
+SL||Tombodu|
+SL||Waterloo|
+SL||Yengema|
+SL||Zimmi|
 SN||Bambey|
 SN||Bargny|
 SN||Bignona|
@@ -6879,6 +7206,33 @@ TR|Üryanizâde Sokağı|UEskuedar|34674
 TR|Şair Eşref Bulvarı|Izmir|35240
 TR|Şehit Serhat Emre Sokağı|UEskuedar|34662
 TR|Şemsi Efendi Sokağı|UEskuedar|34676
+TT||Arima|
+TT||Arouca|
+TT||California|
+TT||Chaguanas|
+TT||Claxton Bay|
+TT||Couva|
+TT||Debe|
+TT||Diego Martin|
+TT||Gasparillo|
+TT||Laventille|
+TT||Marabella|
+TT||Mon Repos|
+TT||Mucurapo|
+TT||Paradise|
+TT||Penal|
+TT||Petit Valley|
+TT||Point Fortin|
+TT||Port of Spain|
+TT||Princes Town|
+TT||Rio Claro|
+TT||San Fernando|
+TT||Sangre Grande|
+TT||Scarborough|
+TT||Siparia|
+TT||Tabaquite|
+TT||Talparo|
+TT||Tunapuna|
 TW|Anping Old Street|Tainan|
 TW|Central Street|Magong|
 TW|Ciaonan Street|Xinying|
@@ -7061,6 +7415,52 @@ UG||Soroti|
 UG||Tororo|
 UG||Wakiso|
 UG||Yumbe|
+UY|Avenida 18 de Julio|Montevideo|11100
+UY|Avenida 8 de Octubre|Montevideo|11800
+UY|Avenida Artigas|Las Piedras|15900
+UY|Avenida Brasil|Montevideo|11300
+UY|Avenida Carlos María Ramírez|Montevideo|11900
+UY|Avenida Carlos Nery|Paso de Carrasco|40100
+UY|Avenida Cataluña|Montevideo|11600
+UY|Avenida Cesar Mayo Gutiérrez|La Paz|15900
+UY|Avenida de las Américas|Paso de Carrasco|15000
+UY|Avenida del Libertador Brigadier General Juan Antonio Lavalleja|Montevideo|11100
+UY|Avenida Delmira Agustini|Montevideo|11900
+UY|Avenida Doctor Luis Alberto de Herrera|Montevideo|12000
+UY|Avenida Enrique Pouey|Las Piedras|15900
+UY|Avenida Eugenio Garzón|La Paz|12900
+UY|Avenida General Fructuoso Rivera|Montevideo|11600
+UY|Avenida General Venancio Flores|Montevideo|11800
+UY|Avenida Ingeniero Luis Giannattasio|Paso de Carrasco|15000
+UY|Avenida Italia|Montevideo|11800
+UY|Avenida José Belloni|Paso de Carrasco|40100
+UY|Avenida Luis Batlle Berres|Montevideo|11900
+UY|Avenida Luis Braille|Paso de Carrasco|13000
+UY|Avenida Pedro de Mendoza|Montevideo|40100
+UY|Avenida Santín Carlos Rossi|Montevideo|11900
+UY|avenida Zelmar Michelini|Florida|94000
+UY|Buenos Aires|Montevideo|11000
+UY|Bulevar del Bicentenario|Las Piedras|15900
+UY|Bulevar General José Artigas|Montevideo|11300
+UY|Bulevar José Batlle y Ordóñez|Montevideo|12000
+UY|Calle 26 de Marzo|Montevideo|11300
+UY|calle Amsterdam|Montevideo|11600
+UY|Calle de los Suspiros|Colonia del Sacramento|70000
+UY|calle Enrique Tarigo|Montevideo|11100
+UY|Calle Entre Ríos|Montevideo|11800
+UY|calle Guatemala|Montevideo|11800
+UY|calle Héctor Gutiérrez Ruiz|Montevideo|11100
+UY|calle Isla de Flores|Montevideo|11200
+UY|calle Libia|Paso de Carrasco|13000
+UY|calle Panamá|Montevideo|11800
+UY|Calle Pérez Castellano|Montevideo|11000
+UY|Camino Carrasco|Paso de Carrasco|12100
+UY|Camino de la Redención|La Paz|90100
+UY|Camino Maldonado|Paso de Carrasco|13000
+UY|Esperanto|La Paz|11700
+UY|Pasaje de los Derechos Humanos|Montevideo|11100
+UY|Paseo de los Soles|Montevideo|11000
+UY|Yacaré|Montevideo|11000
 UZ|Abdughazi Bahodirhon Street|Urganch|
 UZ|Alisher Navoiy shoh ko'chasi|Tashkent|
 UZ|Arabon Street|Bukhara|
@@ -7084,6 +7484,7 @@ UZ|Universitet Boulevard|Samarkand|
 UZ|Yusuf Khos Khojib Street|Tashkent|
 UZ|Zarapetyan Street|Navoiy|
 UZ|Ziyolilar street|Salor|
+VA||Vatican City|00120
 VE||Acarigua|
 VE||Alto Barinas|
 VE||Anaco|
@@ -7373,3 +7774,53 @@ ZM||Samfya|
 ZM||Serenje|
 ZM||Sesheke|
 ZM||Solwezi|
+ZW||Banket|
+ZW||Beitbridge|
+ZW||Bindura|
+ZW||Binga|
+ZW||Bulawayo|
+ZW||Chakari|
+ZW||Chegutu|
+ZW||Chinhoyi|
+ZW||Chipinge|
+ZW||Chiredzi|
+ZW||Chitungwiza|
+ZW||Chivhu|
+ZW||Concession|
+ZW||Glendale|
+ZW||Gokwe|
+ZW||Gwanda|
+ZW||Gweru|
+ZW||Harare|
+ZW||Harare Western Suburbs|
+ZW||Hwange|
+ZW||Inyati|
+ZW||Kadoma|
+ZW||Kariba|
+ZW||Karoi|
+ZW||Kwekwe|
+ZW||Macheke|
+ZW||Marondera|
+ZW||Mashava|
+ZW||Masvingo|
+ZW||Mazowe|
+ZW||Mhangura|
+ZW||Mount Darwin|
+ZW||Murewa|
+ZW||Mutare|
+ZW||Mutoko|
+ZW||Mvuma|
+ZW||Mvurwi|
+ZW||Norton|
+ZW||Nyanga|
+ZW||Odzi|
+ZW||Penhalonga|
+ZW||Plumtree|
+ZW||Redcliff|
+ZW||Rusape|
+ZW||Ruwa|
+ZW||Shamva|
+ZW||Shangani|
+ZW||Shurugwi|
+ZW||Victoria Falls|
+ZW||Zvishavane|

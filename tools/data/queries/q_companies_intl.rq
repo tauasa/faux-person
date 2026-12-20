@@ -14,12 +14,17 @@ SELECT ?co ?name ?site ?hqIso ?hqName ?hqIsPlace ?admName ?links
   }
   ?co wdt:P17 ?c. ?c wdt:P297 ?iso.
   ?co wdt:P856 ?site.
-  ?co rdfs:label ?name. FILTER(LANG(?name) = "en")
+  # English, or Wikidata's "multiple languages" label where there's no English one.
+  OPTIONAL { ?co rdfs:label ?nameEn. FILTER(LANG(?nameEn) = "en") }
+  OPTIONAL { ?co rdfs:label ?nameMul. FILTER(LANG(?nameMul) = "mul") }
+  BIND(COALESCE(?nameEn, ?nameMul) AS ?name) FILTER(BOUND(?name))
   OPTIONAL { ?co wdt:P1128 ?emp }
   # The country comes from the headquarters, and only a country that still exists.
   ?co wdt:P159 ?hq. ?hq wdt:P17 ?hqc. ?hqc wdt:P297 ?hqIso.
   FILTER NOT EXISTS { ?hqc wdt:P576 ?gone }
-  ?hq rdfs:label ?hqName. FILTER(LANG(?hqName) = "en")
+  OPTIONAL { ?hq rdfs:label ?hqEn. FILTER(LANG(?hqEn) = "en") }
+  OPTIONAL { ?hq rdfs:label ?hqMul. FILTER(LANG(?hqMul) = "mul") }
+  BIND(COALESCE(?hqEn, ?hqMul) AS ?hqName) FILTER(BOUND(?hqName))
   OPTIONAL { ?hq wdt:P31/wdt:P279* wd:Q486972. BIND(true AS ?hqIsPlace) }
   OPTIONAL { ?hq wdt:P131 ?adm. ?adm wdt:P31/wdt:P279* wd:Q486972. ?adm rdfs:label ?admName. FILTER(LANG(?admName) = "en") }
 } GROUP BY ?co ?name ?site ?hqIso ?hqName ?hqIsPlace ?admName ?links ORDER BY DESC(?links)

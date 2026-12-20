@@ -26,9 +26,9 @@ Americas, Europe and Asia.
 
 ```text
 $ ./faux-person.sh -n 3 --seed 42 --today 2026-11-20
-Juha Karvonen (male, 63) <juha.karvonen@huhtamaki.example> (319) 555-0128, Happotie 136, 53920 Lappeenranta, FI, works as Microbiologist at Huhtamäki [faux]
-Jose Barra (male, 36) <jose.barra48@vwco.example> (260) 555-0158, Rua Portugal 14, Salvador, BR, works as Computer Systems Analyst at Volkswagen Trucks and Buses [faux]
-Jens Klausen (male, 73) <jens.klausen@norwegianreward.example> (959) 555-0112, Steinborgveien 61, 1295 Oslo, NO, works as Marine Biologist at Norwegian Reward [faux]
+Juha Karvonen (male, 63) <juha.karvonen@kalevalakoru.example> (319) 555-0128, Happotie 136, 53920 Lappeenranta, FI, works as Microbiologist at Kalevala [faux]
+Jose Barra (male, 36) <jose.barra48@magazineluiza.example> (260) 555-0158, Rua Portugal 14, Salvador, BR, works as Computer Systems Analyst at Magazine Luiza [faux]
+Jens Klausen (male, 73) <jens.klausen@bama.example> (959) 555-0112, Steinborgveien 61, 1295 Oslo, NO, works as Marine Biologist at Bama Gruppen [faux]
 ```
 
 > **Emails and phone numbers can't reach anyone.** Employers are real
@@ -119,7 +119,7 @@ Persian. All seven types are in `org.tauasa.faux.model`. `Person`, `Name`,
 | `Name` | A first name and a surname from one region, in Latin letters, the surname in the form that fits the gender (`Anna Petrova`). `fullName()` gives `"Anna Petrova"`. `nativeName()` gives the name in its own script where the region's data has one, and is empty otherwise. New in 0.3.0 for `ROK` (Hangul); 0.4.0 adds `JPN` (kanji, or kana where Wikidata has none), `RUS` (Cyrillic), `GRC` (Greek), `HEB` (Hebrew), `PSE` and `NAF` (Arabic) and `IRN` (Persian), for the names Wikidata spells in that script |
 | `NativeName` | New in 0.3.0. The name in its own script: first name, surname, and the full name as that language writes it. For `Yeong-min Kim` it's `영민`, `김` and `김영민`, surname first with no space, as Japanese is too; for `Anna Petrova`, `Анна`, `Петрова` and `Анна Петрова` |
 | `Address` | Street with house number, city, state, postal code and country (ISO code). In the US: `2304 Eileen Ave`, a two-letter state and a five-digit ZIP. Elsewhere, from 0.5.0: a real street with a house number, before or after the name as the country writes it (`12 rue de Rivoli`, `Hauptstraße 12`), the state empty, and the postal code where GeoNames has one near the street, else empty. In countries where Wikidata has too few streets, the address is a city and postal code with an empty street |
-| `Company` | A company: name, headquarters `Address` and web domain, which the email uses. From 0.5.0 the address holds the headquarters' city, state (US companies only; empty elsewhere) and country, with the street and postal code empty: the data has neither. A person lives in their employer's country. 4,000 US companies (1,500 before 0.7.0) and, from 0.4.0, 4,000 from 170 other countries; a person works for one in their region's countries. Generated ones are real companies, marked by default (`Costco [faux]`, `costco.example`) |
+| `Company` | A company: name, headquarters `Address` and web domain, which the email uses. From 0.5.0 the address holds the headquarters' city, state (US companies only; empty elsewhere) and country, with the street and postal code empty: the data has neither. A person lives in their employer's country. From 0.11.0, 10,000 US companies and 10,000 from 182 other countries (4,000 of each before, from 170 countries); a person works for one in their region's countries. Generated ones are real companies, marked by default (`Costco [faux]`, `costco.example`) |
 | `Venue` | New in 0.10.0. A place that holds events: name, kind (`convention center`, `arena`, `theatre` …), a short description, an `Address` (street where the data has one, city, state in the US, postal code where it has one, country), latitude and longitude, website and capacity (0 where the data doesn't say). Not part of a `Person`: `VenueGenerator` makes them. Generated ones are real venues, marked by default (`Madison Square Garden [faux]`, `https://msg.example`) |
 | `Gender` | `FEMALE`, `MALE` or `NONBINARY`. Women get women's and unisex first names and the feminine surname form, men get men's and unisex names and the masculine form. A nonbinary person gets a woman's or a man's first name at 50/50, and either surname form at 50/50 |
 | `Region` | Where the names come from, in 24 values. Three broad ones: `WESTERN` (the Americas, Europe, Australia, New Zealand), `ASIA` (East, South and Southeast Asia) and `RUS` (Russia and the former Soviet Union). Three African: `NAF`, `CAF`, `SAF` (North, Central and Southern Africa). The rest are countries, by ISO code: `ROK` (South Korea), `JPN`, `PHL`, `VNM`, `THA`, `MEX`, `BRA`, `IRN`, `PSE`, `GBR`, `FRA`, `ESP`, `PRT`, `GRC`, `NOR`, `SWE`, `FIN`. The odd one out is `HEB`, which holds Hebrew names, from Israeli citizens. From 0.6.0, `description()` gives a name to show a person, such as `South Korea` for `ROK` |
@@ -204,7 +204,7 @@ CompanyGenerator companies = CompanyGenerator.builder()
         .seed(42)                    // optional
         .realCompanies(false)        // optional: true for real names and domains
         .build();
-Company c = companies.next();        // Hewlett-Packard [faux], hp.example
+Company c = companies.next();        // 5-8 Club [faux], 5-8club.example
 ```
 
 A name is drawn for a gender, so the first name and the surname's form agree,
@@ -367,7 +367,7 @@ one below from the same plus `-r asia`:
 
 ```text
 first|last|gender|region|dob|age|email|phone|street|city|state|zip|employer|native|country|job
-Juha|Karvonen|MALE|FIN|1963-08-07|63|juha.karvonen@huhtamaki.example|(319) 555-0128|Happotie 136|Lappeenranta||53920|Huhtamäki [faux]||FI|Microbiologist
+Juha|Karvonen|MALE|FIN|1963-08-07|63|juha.karvonen@kalevalakoru.example|(319) 555-0128|Happotie 136|Lappeenranta||53920|Kalevala [faux]||FI|Microbiologist
 ```
 
 A South Korean shows the Hangul in every format: first in the brackets in
@@ -375,7 +375,7 @@ A South Korean shows the Hangul in every format: first in the brackets in
 `lastName` in `json`. The email stays in Latin letters. With `-r rok`:
 
 ```text
-Yeong-min Jeon (전영민, female, 19) <yeongmin.jeon56@bravesound.example> (319) 555-0128, 28546 Cheongju-si, KR, works as Microbiologist at Brave Entertainment [faux]
+Yeong-min Jeon (전영민, female, 19) <yeongmin.jeon56@samsungbiologics.example> (319) 555-0128, 28546 Cheongju-si, KR, works as Microbiologist at Samsung Biologics [faux]
 ```
 
 ```json
@@ -388,11 +388,11 @@ fit):
 ```json
 [
   {"firstName":"Maya","lastName":"Guo","gender":"FEMALE","region":"ASIA","dateOfBirth":"2007-02-06","age":19,
-   "email":"maya.guo56@hannstar.example","phone":"(319) 555-0128",
-   "address":{"street":"Danshui Old Street 136","city":"Danshui","state":"","postalCode":"","country":"TW"},
+   "email":"maya.guo56@seylan.example","phone":"(319) 555-0128",
+   "address":{"street":"","city":"Batticaloa","state":"","postalCode":"30000","country":"LK"},
    "jobTitle":"Microbiologist",
-   "employer":{"name":"HannStar Display Corporation [faux]",
-     "address":{"street":"","city":"Taipei","state":"","postalCode":"","country":"TW"},"domain":"hannstar.example"}}
+   "employer":{"name":"Seylan Bank [faux]",
+     "address":{"street":"","city":"Colombo","state":"","postalCode":"","country":"LK"},"domain":"seylan.example"}}
 ]
 ```
 
@@ -420,8 +420,8 @@ Ju-won Lee (이주원)
 Chang-hun Kim (김창훈)
 
 $ ./faux-company.sh -n 2 --seed 42
-United Microelectronics Corporation [faux], Zhunan Township, TW (umc.example)
-Mediacom [faux], Kiryas Joel, NY (mediacomcable.example)
+5-8 Club [faux], Minneapolis, MN (5-8club.example)
+Taylor Wessing [faux], Düsseldorf, DE (taylorwessing.example)
 ```
 
 | Script | Also takes | `pipe` columns | `json` fields |
@@ -449,10 +449,10 @@ and the date it was built:
 | Data | How many | Source |
 |---|---|---|
 | First names and surnames for each of the 24 regions | Up to 1,200 per file. Shorter where Wikidata has fewer people, or the country has fewer names: Vietnamese (95 first names), South Korean surnames (108), Palestinian (342 and 188) | Wikidata (CC0), ranked by how many people of each citizenship carry them. Each name also carries that count as its weight (`Kim||6768|김`, `Aleksandr|M|16684`), and names are drawn in proportion to it. Wikidata counts notable people, so the weights lean toward older generations' names. South Korean names come from their Korean (Hangul) labels, each with the romanization most people carry |
-| US companies with headquarters and domain | 4,000 | Wikidata: by revenue, then NYSE- and Nasdaq-listed companies by employee count, then other US businesses by employee count, then by how many Wikipedia language editions have an article on them. Headquarters placed with GeoNames (CC BY 4.0) |
-| Companies outside the US with headquarters city, country and domain | 4,000 from 170 countries, at most 120 each | Wikidata: by how many Wikipedia language editions have an article on them, less what Wikidata types as universities, schools, central banks, sports clubs, hospitals, research institutes or public bodies, and names of other non-businesses. The country is the headquarters' |
+| US companies with headquarters and domain | 10,000 | Wikidata: by revenue, then NYSE- and Nasdaq-listed companies by employee count, then other US businesses by employee count, then by how many Wikipedia language editions have an article on them. Headquarters placed with GeoNames (CC BY 4.0) |
+| Companies outside the US with headquarters city, country and domain | 10,000 from 182 countries, 6,735 of them in Europe; at most 200 from each country outside Europe | Wikidata: by how many Wikipedia language editions have an article on them, less what Wikidata types as universities, schools, central banks, sports clubs, hospitals, research institutes or public bodies, the adult industry, and names of other non-businesses. The country is the headquarters' |
 | US streets with city, state and ZIP | 1,500, 30 per state | US Census TIGER/Line 2024 (public domain), with each ZIP's city and state from GeoNames |
-| Streets outside the US with city and postal code, for every country an employer is in | 7,374: up to 50 streets in each of 64 countries, and up to 50 cities, with an empty street, in each of the other 106 | Wikidata streets (CC0) with coordinates, named in the country's own language where it's written in Latin letters, else in English; city and postal code from GeoNames (CC BY 4.0), the nearest to the street. 82% of the international companies are in a country with streets; South Korea, Indonesia, South Africa, Malaysia, the UAE and Vietnam are among those with cities only |
+| Streets outside the US with city and postal code, for every country an employer is in | 7,825: up to 50 streets in each of 66 countries, and up to 50 cities, with an empty street, in each of the other 116 | Wikidata streets (CC0) with coordinates, named in the country's own language where it's written in Latin letters, else in English; city and postal code from GeoNames (CC BY 4.0), the nearest to the street. 88% of the international companies are in a country with streets; South Korea, Indonesia, South Africa, Malaysia, the UAE and Vietnam are among those with cities only |
 | Event venues in the Americas, Europe and Asia, with kind, address, coordinates, website, capacity and description | 18,073 from 129 countries: 9,893 in Europe, 5,227 in North America (3,800 in the US), 2,205 in Asia, 748 in South America | Wikidata (CC0): convention centers, event venues, multi-purpose halls, arenas, concert halls, performing arts centers, cultural centers, music venues and theatres, the purpose-built kinds first, each kind by how many Wikipedia language editions have an article on it. Left out: venues Wikidata marks dissolved or closed, or describes as former, demolished, proposed or under construction, and stadiums, unless Wikidata also calls one a venue or hall. The country is Wikidata's; the city is a nearby GeoNames (CC BY 4.0) place in it. Named in English, or for 281 in Asia with no English name, in their own language. About 43% have a street, 48% a website, 17% a capacity and 16% a postal code |
 | Job titles | 393 | Written by hand for faux-person: common titles across many fields, from `Accountant` to `Zoologist`. Drawn uniformly |
 
@@ -482,7 +482,7 @@ faux-person can produce about **22.4 million distinct names**, and **around 5 ×
 - a phone number (792 area codes × 100, so 79,200)
 - an email suffix (none, or 0–99, so 101 options)
 
-Those alone give about 4.8 × 10¹⁸. The employer (8,000 companies: 4,000 in the US and 4,000 elsewhere) and the address (1,500 US street lines × house numbers 1–9999, or 7,374 international lines × 1–199) multiply it further, and so does the job title (393). I didn't work out an exact figure, because the employer and the address depend on the region.
+Those alone give about 4.8 × 10¹⁸. The employer (20,000 companies: 10,000 in the US and 10,000 elsewhere) and the address (1,500 US street lines × house numbers 1–9999, or 7,825 international lines × 1–199) multiply it further, and so does the job title (393). I didn't work out an exact figure, because the employer and the address depend on the region.
 
 ## Build and test
 

@@ -1,0 +1,8 @@
+# Businesses in the adult industry, which both company builds leave out:
+# pornography industry, website, studio, distributor, company, database and
+# tube site; strip club; sex shop.
+SELECT DISTINCT ?co WHERE {
+  VALUES ?t { wd:Q4373046 wd:Q11074464 wd:Q30941437 wd:Q110656899 wd:Q20739125 wd:Q90404711 wd:Q110643339
+              wd:Q6586445 wd:Q221618 }
+  { ?co wdt:P31 ?t } UNION { ?co wdt:P452 ?t }
+}

@@ -130,7 +130,9 @@ class FauxPersonCliTest {
      * letters such as ø, æ and ł instead of dropping them, so 6 of the 1,000
      * emails changed (bjrn.vindenes to bjorn.vindenes) and nothing else did.
      * Then 4,000 US companies in place of 1,500: 35 employers and emails, and 28
-     * of their addresses, changed, and nothing else did.
+     * of their addresses, changed, and nothing else did. 0.11.0's: 20,000
+     * companies in place of 8,000: 981 employers and emails, and 198 of their
+     * addresses, changed, and nothing else did.
      */
     @Test
     void seed42sPeopleArePinned() throws Exception {
@@ -138,7 +140,7 @@ class FauxPersonCliTest {
         String latin = String.join("\n", out.lines().skip(1)
                 .map(l -> String.join("|", java.util.Arrays.copyOf(l.split("\\|", -1), 13))).toList());
         byte[] sha = java.security.MessageDigest.getInstance("SHA-256").digest(latin.getBytes(StandardCharsets.UTF_8));
-        assertEquals("7983d27cb5997c6835294c334d57766d58c8988c35ac621d29929f1602338c02",
+        assertEquals("d5daac2398157154cf15c182952ecf8ddd2039300bc81e248af5f14a3b9b9d08",
                 java.util.HexFormat.of().formatHex(sha));
     }
 

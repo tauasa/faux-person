@@ -9,8 +9,8 @@ import java.util.stream.Stream;
 import org.tauasa.faux.model.Company;
 
 /**
- * Generates random {@link Company}s from the bundled companies: about 4,000 in
- * the US and 4,000 in other countries, drawn alike.
+ * Generates random {@link Company}s from the bundled companies: 10,000 in
+ * the US and 10,000 in other countries, drawn alike.
  *
  * <p>By default each company is marked, as {@link PersonGenerator} marks an
  * employer: its name ends with {@code " [faux]"} and its domain is under the

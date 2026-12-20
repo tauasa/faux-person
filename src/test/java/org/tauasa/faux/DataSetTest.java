@@ -318,9 +318,17 @@ class DataSetTest {
             assertTrue(c.domain().matches("[a-z0-9-]+(\\.[a-z0-9-]+)+"), c.toString());
         });
         long us = DATA.companies.stream().filter(c -> c.address().country().equals("US")).count();
-        assertTrue(us >= 1000, "US companies: " + us);
-        assertTrue(DATA.companies.size() - us >= 3000, "international companies: " + (DATA.companies.size() - us));
-        assertTrue(DATA.companies.stream().map(c -> c.address().country()).distinct().count() >= 100, "countries");
+        assertTrue(us >= 9_000, "US companies: " + us);
+        assertTrue(DATA.companies.size() - us >= 9_000, "international companies: " + (DATA.companies.size() - us));
+        assertTrue(DATA.companies.stream().map(c -> c.address().country()).distinct().count() >= 150, "countries");
+        // Wikidata gives the code NL to the Kingdom of the Netherlands, not the
+        // country, so without a query of their own there are no Dutch companies.
+        long dutch = DATA.companies.stream().filter(c -> c.address().country().equals("NL")).count();
+        assertTrue(dutch >= 200, "Dutch companies: " + dutch);
+        // Kept by hand in tools/data/intl_companies_keep.txt.
+        for (String kept : List.of("Lenovo", "Hyundai", "Kenzo", "Davidoff")) {
+            assertTrue(DATA.companies.stream().anyMatch(c -> c.name().equals(kept)), kept);
+        }
         assertEquals(DATA.companies.size(), DATA.companies.stream().map(Company::domain).distinct().count());
         // Marked, a domain keeps its first label, so those must differ too.
         assertEquals(DATA.companies.size(),
