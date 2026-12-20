@@ -130,7 +130,7 @@ class FauxPersonCliTest {
      * letters such as ø, æ and ł instead of dropping them, so 6 of the 1,000
      * emails changed (bjrn.vindenes to bjorn.vindenes) and nothing else did.
      * Then 4,000 US companies in place of 1,500: 35 employers and emails, and 28
-     * of their addresses, changed, and nothing else did. 0.11.0's: 20,000
+     * of their addresses, changed, and nothing else did. 1.0.0's: 20,000
      * companies in place of 8,000: 981 employers and emails, and 198 of their
      * addresses, changed, and nothing else did.
      */

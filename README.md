@@ -119,7 +119,7 @@ Persian. All seven types are in `org.tauasa.faux.model`. `Person`, `Name`,
 | `Name` | A first name and a surname from one region, in Latin letters, the surname in the form that fits the gender (`Anna Petrova`). `fullName()` gives `"Anna Petrova"`. `nativeName()` gives the name in its own script where the region's data has one, and is empty otherwise. New in 0.3.0 for `ROK` (Hangul); 0.4.0 adds `JPN` (kanji, or kana where Wikidata has none), `RUS` (Cyrillic), `GRC` (Greek), `HEB` (Hebrew), `PSE` and `NAF` (Arabic) and `IRN` (Persian), for the names Wikidata spells in that script |
 | `NativeName` | New in 0.3.0. The name in its own script: first name, surname, and the full name as that language writes it. For `Yeong-min Kim` it's `영민`, `김` and `김영민`, surname first with no space, as Japanese is too; for `Anna Petrova`, `Анна`, `Петрова` and `Анна Петрова` |
 | `Address` | Street with house number, city, state, postal code and country (ISO code). In the US: `2304 Eileen Ave`, a two-letter state and a five-digit ZIP. Elsewhere, from 0.5.0: a real street with a house number, before or after the name as the country writes it (`12 rue de Rivoli`, `Hauptstraße 12`), the state empty, and the postal code where GeoNames has one near the street, else empty. In countries where Wikidata has too few streets, the address is a city and postal code with an empty street |
-| `Company` | A company: name, headquarters `Address` and web domain, which the email uses. From 0.5.0 the address holds the headquarters' city, state (US companies only; empty elsewhere) and country, with the street and postal code empty: the data has neither. A person lives in their employer's country. From 0.11.0, 10,000 US companies and 10,000 from 182 other countries (4,000 of each before, from 170 countries); a person works for one in their region's countries. Generated ones are real companies, marked by default (`Costco [faux]`, `costco.example`) |
+| `Company` | A company: name, headquarters `Address` and web domain, which the email uses. From 0.5.0 the address holds the headquarters' city, state (US companies only; empty elsewhere) and country, with the street and postal code empty: the data has neither. A person lives in their employer's country. From 1.0.0, 10,000 US companies and 10,000 from 182 other countries (4,000 of each before, from 170 countries); a person works for one in their region's countries. Generated ones are real companies, marked by default (`Costco [faux]`, `costco.example`) |
 | `Venue` | New in 0.10.0. A place that holds events: name, kind (`convention center`, `arena`, `theatre` …), a short description, an `Address` (street where the data has one, city, state in the US, postal code where it has one, country), latitude and longitude, website and capacity (0 where the data doesn't say). Not part of a `Person`: `VenueGenerator` makes them. Generated ones are real venues, marked by default (`Madison Square Garden [faux]`, `https://msg.example`) |
 | `Gender` | `FEMALE`, `MALE` or `NONBINARY`. Women get women's and unisex first names and the feminine surname form, men get men's and unisex names and the masculine form. A nonbinary person gets a woman's or a man's first name at 50/50, and either surname form at 50/50 |
 | `Region` | Where the names come from, in 24 values. Three broad ones: `WESTERN` (the Americas, Europe, Australia, New Zealand), `ASIA` (East, South and Southeast Asia) and `RUS` (Russia and the former Soviet Union). Three African: `NAF`, `CAF`, `SAF` (North, Central and Southern Africa). The rest are countries, by ISO code: `ROK` (South Korea), `JPN`, `PHL`, `VNM`, `THA`, `MEX`, `BRA`, `IRN`, `PSE`, `GBR`, `FRA`, `ESP`, `PRT`, `GRC`, `NOR`, `SWE`, `FIN`. The odd one out is `HEB`, which holds Hebrew names, from Israeli citizens. From 0.6.0, `description()` gives a name to show a person, such as `South Korea` for `ROK` |
@@ -354,7 +354,7 @@ directly:
 
 ```bash
 mvn package
-java -jar target/faux-person-0.10.0.jar -n 5 -f json
+java -jar target/faux-person-1.0.0-SNAPSHOT.jar -n 5 -f json
 ```
 
 `pipe` prints a header row and then 16 `|`-separated columns. `native` is
@@ -433,8 +433,8 @@ Taylor Wessing [faux], Düsseldorf, DE (taylorwessing.example)
 one company with its city, state and domain, per line. Without the scripts, run their classes from the jar:
 
 ```bash
-java -cp target/faux-person-0.10.0.jar org.tauasa.faux.cli.FauxNameCli -n 5
-java -cp target/faux-person-0.10.0.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
+java -cp target/faux-person-1.0.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxNameCli -n 5
+java -cp target/faux-person-1.0.0-SNAPSHOT.jar org.tauasa.faux.cli.FauxCompanyCli -n 5
 ```
 
 The three scripts share their code in `faux-common.sh`, which isn't run on its
